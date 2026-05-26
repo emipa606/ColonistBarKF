@@ -1,15 +1,15 @@
 # [Colonist Bar KF (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2270454746)
 
-![Image](https://i.imgur.com/buuPQel.png)
+![Image](https://img.litet.net/logos/Info.png)
 
 Update of Killfaces mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=729908976
 
 - Added sorting by Melee
 
-![Image](https://i.imgur.com/pufA0kM.png)
+![Image](https://img.litet.net/logos/Notice.png)
 	
-![Image](https://i.imgur.com/Z4GOv8H.png)
+![Image](https://img.litet.net/logos/OriginalDescription.png)
 
 **Development stopped.**
 *I've ceased all my modding activities, due to lack of free time and new found hobbies. 
@@ -45,13 +45,13 @@ Spanish – thx to Ninnetyer
  
 All textures ©Killface. Please don't repost without asking.
 
-![Image](https://i.imgur.com/PwoNOj4.png)
+![Image](https://img.litet.net/logos/ReportingIssues.png)
 
 
 
 -  See if the the error persists if you just have this mod and its requirements active.
 -  If not, try adding your other mods until it happens again.
--  Post your error-log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) or the standalone [Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) and command Ctrl+F12
+-  Always post your log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404)
 -  For best support, please use the Discord-channel for error-reporting.
 -  Do not report errors by making a discussion-thread, I get no notification of that.
 -  If you have the solution for a problem, please post it to the GitHub repository.
@@ -59,4 +59,4 @@ All textures ©Killface. Please don't repost without asking.
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/ColonistBarKF?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2270454746) | tags:  colonist bar,  sorting,  customization
+[![Image](https://img.shields.io/github/v/release/emipa606/ColonistBarKF?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2270454746) | tags: colonist bar, customization, sorting

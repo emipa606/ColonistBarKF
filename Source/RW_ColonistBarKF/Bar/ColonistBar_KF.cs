@@ -18,6 +18,8 @@ public static class ColonistBar_KF
 
     [NotNull] public static readonly ColonistBarDrawLocsFinder_Kf DrawLocsFinder = new();
 
+    [NotNull] private static readonly Dictionary<int, int> reorderableGroupsByGroup = new();
+
     public static Vector2 BaseSize => new(
         Settings.BarSettings.BaseIconSize,
         Settings.BarSettings.BaseIconSize);
@@ -97,7 +99,6 @@ public static class ColonistBar_KF
             var num = -1;
             var lastGroup = -1;
             var showGroupFrames = BarHelperKF.ShowGroupFrames;
-            var reorderableGroup = -1;
             for (var i = 0; i < BarHelperKF.DrawLocs.Count; i++)
             {
                 var rect = new Rect(
@@ -106,12 +107,16 @@ public static class ColonistBar_KF
                     FullSize.x,
                     FullSize.y + SpacingLabel);
                 var entry = entries[i];
-                if (lastGroup != entry.group)
+                if (lastGroup != entry.group && Event.current.type == EventType.Repaint)
                 {
-                    reorderableGroup = ReorderableWidget.NewGroup(entry.reorderAction,
-                        ReorderableDirection.Horizontal, new Rect(), SpaceBetweenColonistsHorizontal,
+                    reorderableGroupsByGroup[entry.group] = ReorderableWidget.NewGroup(entry.reorderAction,
+                        ReorderableDirection.Horizontal,
+                        new Rect(0f, 0f, UI.screenWidth, UI.screenHeight),
+                        SpaceBetweenColonistsHorizontal,
                         entry.extraDraggedItemOnGUI);
                 }
+
+                var reorderableGroup = reorderableGroupsByGroup.GetValueOrDefault(entry.group, -1);
 
                 bool reordering;
                 if (entry.pawn != null)

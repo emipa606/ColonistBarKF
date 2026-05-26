@@ -359,7 +359,8 @@ public class ColonistBarColonistDrawer_KF
                 case 1:
 
                     // use event so it doesn't bubble through
-                    if (Settings.BarSettings.SortBy == SettingsColonistBar.SortByWhat.vanilla)
+                    if (Settings.BarSettings.SortBy == SettingsColonistBar.SortByWhat.vanilla
+                        || Event.current.shift)
                     {
                         Event.current.Use();
                     }
@@ -374,6 +375,12 @@ public class ColonistBarColonistDrawer_KF
             {
                 // Right Mouse Button
                 case 1:
+                    if (Event.current.shift || reordering)
+                    {
+                        Event.current.Use();
+                        break;
+                    }
+
                     var choicesList = new List<FloatMenuOption>();
                     var fluffyStart = new List<FloatMenuOption>();
                     var fluffyStop = new List<FloatMenuOption>();
@@ -1220,7 +1227,7 @@ public class ColonistBarColonistDrawer_KF
         var prefixActive = "• ";
 
         var labelMenu = Settings.BarSettings.SortBy == SettingsColonistBar.SortByWhat.vanilla ? prefixActive : "";
-        labelMenu += "CBKF.Settings.Vanilla".Translate();
+        labelMenu += "CBKF.Settings.Manual".Translate();
 
         var sortByVanilla = new FloatMenuOption(
             labelMenu,

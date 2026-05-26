@@ -1,7 +1,19 @@
 <Solution>
+  <Configurations>
+    <BuildType Name="Release" />
+  </Configurations>
   <Folder Name="/.github/">
     <File Path="../.github/copilot-instructions.md" />
   </Folder>
   <Project Path="KillfaceTools/KillfaceTools.csproj" />
   <Project Path="RW_ColonistBarKF/ColonistBarKF.csproj" />
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/Defs/KeyBindingDefs/">
+    <File Path="../Defs/KeyBindingDefs/keybinding.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/ColonistBar_KF.xml" />
+  </Folder>
 </Solution>

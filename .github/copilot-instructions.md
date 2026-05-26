@@ -1,47 +1,53 @@
-# GitHub Copilot Instruction Guide for RimWorld Mod: Colonist Bar Enhancement
+# GitHub Copilot Instructions for Colonist Bar KF (Continued) Mod Development
 
-## Mod Overview and Purpose
-The Colonist Bar Enhancement mod is designed for RimWorld, a popular colony management simulation game. This mod aims to enhance and expand the functionality of the default colonist bar, providing players with more customization and improved usability. It includes various features that allow players to interact with and manage their colonists more effectively.
+## Mod Overview
+
+**Mod Name**: Colonist Bar KF (Continued)  
+**Purpose**: This mod is an update of the original mod by Killface, with a focus on enhancing the utility and functionality of the colonist bar in RimWorld. It provides additional options for customization, sorting, and display.
 
 ## Key Features and Systems
-- **FloatMenu Enhancements**: Custom float menus such as `FloatMenuLabels`, `FloatMenuNested`, and `FloatMenuOptionNoClose` to improve user interaction.
-  
-- **Tools and Utilities**: A collection of static utilities in the `Tools` class to aid various functionalities within the mod.
 
-- **Colonist Bar Customization**: Classes like `ColBarHelper_KF`, `ColonistBar_KF`, and `ColonistBarColonistDrawer_KF` provide enhanced drawing and handling of the colonist bar, including custom drawing, click handling, and group management.
-
-- **Graphical Enhancements**: Custom texture handling through the `Textures` class for enhanced graphical assets.
-
-- **Game Component Extensions**: `FollowMe` and `ZoomToMouse` game components introduce camera and view enhancements for better gameplay experience.
-
-- **Icon Handlers**: Structs like `IconEntryBar` and `IconEntryPSI` for managing icon entries, particularly in mod-specific scenarios.
-
-- **Settings Management**: Classes `Settings`, `SettingsColonistBar`, and `SettingsPSI` manage user settings, providing customization options for the mod features.
+- **Custom Sorting and Scaling**: The mod introduces the ability to sort colonists by various parameters, including a new "Melee" sorting option.
+- **Enhanced Interactivity**: Right mouse clicks on any colonist icon open up a menu for additional options, while the middle mouse button activates the FollowMe™ feature.
+- **Visual Enhancements**: Incorporates icon stats from 'Pawn State Icons™' and the FollowMe™ functionality, along with the ZoomToMouse™ feature for enhanced visual navigation.
 
 ## Coding Patterns and Conventions
-- **Class Names**: Classes are named using PascalCase with clear, descriptive names indicating their responsibility, such as `ColonistBarDrawLocsFinder_KF`.
 
-- **Method Naming**: Methods follow PascalCase, with names clearly describing their purpose, e.g., `DrawColonist`, `TryGetEntryAt`.
-
-- **Access Modifiers**: All classes and methods are explicitly marked with appropriate access modifiers like `public`, `internal`, or `private`.
-
-- **Interfaces**: Implements interfaces where applicable, such as `IExposable` in `ColBarHelper_KF` to handle data exposure.
+- **Class Design**: The mod predominantly uses public classes for extending functionality, like `FloatMenuOptionNoClose`, `ColonistBarColonistDrawer_KF`, and `FollowMe`.
+- **Method Implementation**: Private methods are often utilized for operations specific to particular classes, ensuring encapsulation and modular design.
+- **Namespace Utilization**: Ensure the use of consistent namespace declarations to organize code logically.
 
 ## XML Integration
-While there is no detailed XML summary provided, you may need to interact with XML files for RimWorld-specific definitions, such as `Defs` for items, traits, and other game elements. Ensure to define and structure XML data that complements your C# logic for the mod's functionalities.
+
+- The mod likely uses XML for defining game objects and settings, though specific XML files are not outlined in the summary. Ensure XML files are well-structured and adhere to RimWorld's schema.
 
 ## Harmony Patching
-- The mod uses Harmony for patching game methods, as evident in the `HarmonyPatches` class. Harmony is indispensable for modifying base game behavior without directly altering the game files.
-  
-- **Patch Structure**: Organize patches logically, targeting specific methods that need alterations or enhancements. Use prefixes `[HarmonyPatch]`, `[HarmonyPrefix]`, `[HarmonyPostfix]`, etc., as appropriate.
+
+- **Purpose**: The mod uses Harmony for patching existing methods within RimWorld to add or alter functionality without modifying the game’s original code.
+- **Implementation**: Use the `HarmonyPatches` class to organize and apply patches effectively. Ensure each patch is tested for compatibility and avoid conflicts with other mods.
 
 ## Suggestions for Copilot
-- **Code Generation**: Use GitHub Copilot to accelerate the development process by generating repetitive code structures like getter/setter methods and boilerplate Harmony patch code.
 
-- **Error Handling**: Prompt Copilot to suggest potential exception handling for methods that interact with game data to improve mod stability.
+- **File and Class Structure**: Ensure files correspond with distinct functional areas of the mod, using descriptive names (e.g., `ColBarHelper_KF.cs`, `ColonistBarDrawLocsFinder_KF.cs`).
+- **Method Consistency**: Maintain convention in method naming, such as `TryGetEntryAt` and `ExposeData`, to keep code easily readable and maintainable.
+- **Integration**: Suggest Copilot enhancements for expanding XML support and managing Harmony patches.
+- **Error Handling**: Introduce Copilot suggestions for graceful error handling within the mod's functionality.
+- **Localization**: Utilize Copilot to maintain and expand support for multiple languages outlined, such as Chinese, French, German, Russian, and Spanish.
 
-- **Optimization Suggestions**: Leverage Copilot's suggestions for optimizing existing code, especially methods involved in frequent calculations or UI rendering.
+### Notes
 
-- **Pattern Enforcement**: Encourage Copilot to adhere to existing coding patterns and conventions to maintain a consistent coding style throughout the mod.
+- **Localization Support**: Localize enum values, error messages, and gameplay texts to support multiple languages.
+- **Testing**: Regularly test for compatibility with the latest RimWorld updates, using tools like RimSort for mod sorting.
 
-By following these structured Copilot instructions, you can effectively develop, maintain, and enhance mods for RimWorld, providing a rich, user-friendly experience for players.
+Please ensure all contributions to the code maintain the stylistic and structural conventions established, focusing on clarity, efficiency, and maintainability.
+
+
+This instruction file provides a detailed guide that should assist developers in maintaining and enhancing the Colonist Bar KF mod with clarity and consistency.
+
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
