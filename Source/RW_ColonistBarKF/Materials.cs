@@ -32,7 +32,7 @@ public class Materials(string matLib = "default")
     }
 
     [CanBeNull]
-    private Material LoadIconMat(string path, bool smooth = false)
+    private static Material LoadIconMat(string path, bool smooth = false)
     {
         var tex = ContentFinder<Texture2D>.Get($"UI/Overlays/PawnStateIcons/{path}", false);
 
@@ -48,16 +48,10 @@ public class Materials(string matLib = "default")
                 tex.filterMode = FilterMode.Trilinear;
                 tex.mipMapBias = -0.5f;
                 tex.anisoLevel = 9;
-
-                // tex.Apply();
-                // tex.Compress(true);
             }
             else
             {
                 tex.filterMode = FilterMode.Point;
-
-                // tex.Apply();
-                // tex.Compress(true);
             }
 
             tex.wrapMode = TextureWrapMode.Repeat;

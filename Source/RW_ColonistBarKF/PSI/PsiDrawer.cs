@@ -14,7 +14,6 @@ public static class PSIDrawer
     {
         var psiSettings = Settings.PSISettings;
 
-        // _iconPosVectors = new Vector3[18];
         IconPosVectorsPSI = new Vector3[40];
         for (var index = 0; index < IconPosVectorsPSI.Length; ++index)
         {
@@ -138,7 +137,6 @@ public static class PSIDrawer
         var material = PSIMaterials[icon];
         if (material == null)
         {
-            // Debug.LogError("Material = null.");
             return;
         }
 

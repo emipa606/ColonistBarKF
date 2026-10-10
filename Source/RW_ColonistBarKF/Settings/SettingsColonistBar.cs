@@ -42,8 +42,6 @@ public class SettingsColonistBar
     public float BaseSpacingHorizontal = 24f;
 
     public float BaseSpacingVertical = 32f;
-
-    // public Position.Alignment ColBarPos = Position.Alignment.Top;
     public Position.Alignment ColBarPSIIconPos = Position.Alignment.Left;
 
     public float IconOffsetX = 1f;
@@ -56,7 +54,6 @@ public class SettingsColonistBar
 
     public float LimitBleedMult = 3f;
 
-    // public float LimitMoodLess = 0.25f;
     public float MarginHorizontal = 520f;
 
     public float MarginTop = 21f;
@@ -66,10 +63,6 @@ public class SettingsColonistBar
     public int MaxRowsCustom = 3;
 
     public Position.Alignment MoodBarPos = Position.Alignment.Right;
-
-    public float moodRectAlpha = 0.66f;
-
-    public float moodRectScale = 0.3f;
 
     public float PawnTextureCameraHorizontalOffset = 0f;
 
@@ -100,8 +93,6 @@ public class SettingsColonistBar
     public bool ShowEffectiveness = true;
 
     public bool ShowGreedy = true;
-
-    // public bool ShowMarriage = true;
     public bool ShowHealth = true;
 
     public bool ShowHungry = true;
@@ -149,8 +140,6 @@ public class SettingsColonistBar
     public SortByWhat SortBy;
 
     public bool UseCustomIconSize = false;
-
-    // public static bool useCustomScale = false;
     public bool UseCustomMarginTop = false;
 
     public bool UseCustomPawnTextureCameraOffsets = false;
@@ -158,10 +147,6 @@ public class SettingsColonistBar
     public bool UseCustomRowCount = false;
 
     public bool UseExternalMoodBar = true;
-
-    public bool useFollowMessage = true;
-
-    public bool useFollowMMC = true;
 
     public bool UseGender = true;
 
@@ -175,7 +160,15 @@ public class SettingsColonistBar
 
     public bool UseWeaponIcons = true;
 
-    public bool useZoomToMouse = false;
-
     public float VerticalOffset = 0f;
+
+    public float moodRectAlpha = 0.66f;
+
+    public float moodRectScale = 0.3f;
+
+    public bool useFollowMMC = true;
+
+    public bool useFollowMessage = true;
+
+    public bool useZoomToMouse = false;
 }

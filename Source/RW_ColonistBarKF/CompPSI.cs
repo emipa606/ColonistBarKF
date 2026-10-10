@@ -19,9 +19,24 @@ public class CompPSI : ThingComp
 
     private static PawnCapacityDef[] _array;
 
+    public bool HasRelationWithColonist;
+
+    public bool IsPacifist;
+
+    public MentalBreaker Mb;
+
+    public Need_Mood Mood;
+
+    public int ProsthoStage;
+
+    public Vector3 TargetPos = Vector3.zero;
+
+    public int ThisColCount = 2;
+
+    public float TotalEfficiency = 1f;
+
     private string _addictionLabel;
 
-    // public float Drunkness = 0f;
     private int _bedStatus = -1;
 
     private float _bedStatusMoodOffset;
@@ -142,23 +157,7 @@ public class CompPSI : ThingComp
 
     private float _withDrawalPercent;
 
-    public bool HasRelationWithColonist;
-
-    public bool IsPacifist;
-
-    public MentalBreaker Mb;
-
-    public Need_Mood Mood;
-
-    public int ProsthoStage;
-
-    public Vector3 TargetPos = Vector3.zero;
-
-    public int ThisColCount = 2;
-
-    public float TotalEfficiency = 1f;
-
-    public Pawn Pawn => parent as Pawn;
+    private Pawn Pawn => parent as Pawn;
 
     [NotNull] public List<IconEntryBar> BarIconList { get; private set; } = [];
 
@@ -335,20 +334,14 @@ public class CompPSI : ThingComp
             return;
         }
 
+        if (p.relations.DirectRelations.Any(x => x.otherPawn.Faction == Faction.OfPlayer))
         {
-            if (p.relations.DirectRelations.Any(x => x.otherPawn.Faction == Faction.OfPlayer))
-            {
-                HasRelationWithColonist = true;
-            }
+            HasRelationWithColonist = true;
         }
     }
 
     private void CheckStats()
     {
-        // if (Find.TickManager.CurTimeSpeed == TimeSpeed.Paused)
-        // {
-        // return;
-        // }
         var nextUpdate = (int)(_lastStatUpdate + (_nextStatUpdate * Find.TickManager.TickRateMultiplier));
 
         if (Find.TickManager.TicksGame <= nextUpdate)
@@ -360,94 +353,88 @@ public class CompPSI : ThingComp
 
         _lastStatUpdate = Find.TickManager.TicksGame;
         _nextStatUpdate = (int)Rand.Range(120f, 300f);
-
-        // Log.Message(
-        // "CBKF updated stat " + (this.parent as Pawn).Name + ", next update in " + NextStatUpdate * Find.TickManager.TickRateMultiplier
-        // + " ticks.");
     }
 
     public void CheckTraits()
     {
+        if (Pawn.RaceProps.hasGenders)
         {
-            if (Pawn.RaceProps.hasGenders)
+            if (Pawn.Dead)
             {
-                if (Pawn.Dead)
+                BgColor = Color.gray;
+            }
+            else
+            {
+                switch (Pawn.gender)
                 {
-                    BgColor = Color.gray;
-                }
-                else
-                {
-                    switch (Pawn.gender)
-                    {
-                        case Gender.Male:
-                            BgColor = Textures.MaleColor;
-                            break;
+                    case Gender.Male:
+                        BgColor = Textures.MaleColor;
+                        break;
 
-                        case Gender.Female:
-                            BgColor = Textures.FemaleColor;
-                            break;
-                    }
+                    case Gender.Female:
+                        BgColor = Textures.FemaleColor;
+                        break;
                 }
             }
-
-            // One time traits check
-            if (Pawn.story?.traits == null)
-            {
-                return;
-            }
-
-            // Masochist
-            _isMasochist = Pawn.story.traits.HasTrait(TraitDef.Named("Masochist"));
-
-            // Masochist trait check
-            _painThought = ThoughtDef.Named(Pawn.story.traits.HasTrait(TraitDef.Named("Masochist"))
-                ? "MasochistPain"
-                : "Pain");
-
-            // Pacifist
-            IsPacifist = Pawn.WorkTagIsDisabled(WorkTags.Violent);
-
-            // Pyromaniac
-            _isPyromaniac = Pawn.story.traits.HasTrait(TraitDefOf.Pyromaniac);
-
-            // Prostho
-            if (Pawn.story.traits.HasTrait(TraitDefOf.BodyPurist))
-            {
-                _prostho = -1;
-            }
-
-            if (Pawn.story.traits.HasTrait(TraitDefOf.Transhumanist))
-            {
-                _prostho = 1;
-            }
-
-            // Night Owl
-            if (Pawn.story.traits.HasTrait(TraitDef.Named("NightOwl")))
-            {
-                _isNightOwl = true;
-            }
-
-            // Jealous
-            if (Pawn.story.traits.HasTrait(TraitDef.Named("Jealous")))
-            {
-                _hasJealousTrait = true;
-            }
-
-            // Drug desire
-            if (Pawn.story.traits.HasTrait(TraitDefOf.DrugDesire))
-            {
-                _drugDesire = Pawn.story.traits.DegreeOfTrait(TraitDefOf.DrugDesire);
-                _drugUserLabel = Pawn.story.traits.GetTrait(TraitDefOf.DrugDesire).LabelCap;
-            }
-
-            // Greedy
-            if (Pawn.story.traits.HasTrait(TraitDefOf.Greedy))
-            {
-                _hasGreedyTrait = true;
-            }
-
-            _traitsCheck = true;
         }
+
+        // One time traits check
+        if (Pawn.story?.traits == null)
+        {
+            return;
+        }
+
+        // Masochist
+        _isMasochist = Pawn.story.traits.HasTrait(TraitDef.Named("Masochist"));
+
+        // Masochist trait check
+        _painThought = ThoughtDef.Named(Pawn.story.traits.HasTrait(TraitDef.Named("Masochist"))
+            ? "MasochistPain"
+            : "Pain");
+
+        // Pacifist
+        IsPacifist = Pawn.WorkTagIsDisabled(WorkTags.Violent);
+
+        // Pyromaniac
+        _isPyromaniac = Pawn.story.traits.HasTrait(TraitDefOf.Pyromaniac);
+
+        // Prostho
+        if (Pawn.story.traits.HasTrait(TraitDefOf.BodyPurist))
+        {
+            _prostho = -1;
+        }
+
+        if (Pawn.story.traits.HasTrait(TraitDefOf.Transhumanist))
+        {
+            _prostho = 1;
+        }
+
+        // Night Owl
+        if (Pawn.story.traits.HasTrait(TraitDef.Named("NightOwl")))
+        {
+            _isNightOwl = true;
+        }
+
+        // Jealous
+        if (Pawn.story.traits.HasTrait(TraitDef.Named("Jealous")))
+        {
+            _hasJealousTrait = true;
+        }
+
+        // Drug desire
+        if (Pawn.story.traits.HasTrait(TraitDefOf.DrugDesire))
+        {
+            _drugDesire = Pawn.story.traits.DegreeOfTrait(TraitDefOf.DrugDesire);
+            _drugUserLabel = Pawn.story.traits.GetTrait(TraitDefOf.DrugDesire).LabelCap;
+        }
+
+        // Greedy
+        if (Pawn.story.traits.HasTrait(TraitDefOf.Greedy))
+        {
+            _hasGreedyTrait = true;
+        }
+
+        _traitsCheck = true;
     }
 
     private void GetWithdrawalColor(out Color color)
@@ -461,12 +448,6 @@ public class CompPSI : ThingComp
         var barIconList = new List<IconEntryBar>();
         var barSettings = BarSettings;
         var psiSettings = PSISettings;
-
-        if (barSettings == null || psiSettings == null)
-        {
-            GameComponentPSI.Reinit(true, false, false);
-            return;
-        }
 
         if (Pawn == null)
         {
@@ -540,36 +521,28 @@ public class CompPSI : ThingComp
             }
 
             // Tired
-            if (needs.rest != null)
+            if (needs.rest != null && needs.rest.CurLevel < (double)PSISettings.LimitRestLess)
             {
-                if (needs.rest.CurLevel < (double)PSISettings.LimitRestLess)
+                var color =
+                    Statics.GradientRedAlertToNeutral.Evaluate(
+                        needs.rest.CurLevel / PSISettings.LimitRestLess);
+
+                if (barSettings.ShowTired)
                 {
-                    var color =
-                        Statics.GradientRedAlertToNeutral.Evaluate(
-                            needs.rest.CurLevel / PSISettings.LimitRestLess);
+                    var tooltip = needs.rest.CurCategory.GetLabel();
+                    barIconList.Add(new IconEntryBar(Icon.Tired, color, tooltip));
+                }
 
-                    if (barSettings.ShowTired)
-                    {
-                        var tooltip = needs.rest.CurCategory.GetLabel();
-                        barIconList.Add(new IconEntryBar(Icon.Tired, color, tooltip));
-                    }
-
-                    if (psiSettings.ShowTired)
-                    {
-                        psiIconList.Add(new IconEntryPSI(Icon.Tired, color, viewOpacityCrit));
-                    }
+                if (psiSettings.ShowTired)
+                {
+                    psiIconList.Add(new IconEntryPSI(Icon.Tired, color, viewOpacityCrit));
                 }
             }
         }
 
-        // Log.Message(pawn + " health: " + this.pawnHealth);
-        // Idle - Colonist icon only
-        if (Pawn.mindState is { IsIdle: true })
+        if (Pawn.mindState is { IsIdle: true } && psiSettings.ShowIdle && GenDate.DaysPassed >= 0.1)
         {
-            if (psiSettings.ShowIdle && GenDate.DaysPassed >= 0.1)
-            {
-                psiIconList.Add(new IconEntryPSI(Icon.Idle, Textures.ColorNeutralStatus, viewOpacity));
-            }
+            psiIconList.Add(new IconEntryPSI(Icon.Idle, Textures.ColorNeutralStatus, viewOpacity));
         }
 
         if (IsPacifist)
@@ -591,14 +564,6 @@ public class CompPSI : ThingComp
 
         if (Pawn.equipment?.Primary == null && !Pawn.IsPrisoner && !IsPacifist)
         {
-            // AddIconsToList(
-            // barSettings.ShowUnarmed,
-            // ref barIconList,
-            // psiSettings.ShowUnarmed,
-            // ref psiIconList,
-            // Icon.Unarmed,
-            // ColorNeutralStatusOpaque,
-            // "PSI.Settings.Visibility.Unarmed".Translate());
             if (barSettings.ShowUnarmed)
             {
                 barIconList.Add(
@@ -697,62 +662,59 @@ public class CompPSI : ThingComp
             _mentalSanity = Pawn.MentalStateDef;
         }
 
-        if (_mentalSanity != null)
+        if (_mentalSanity != null && Pawn.InAggroMentalState)
         {
-            if (Pawn.InAggroMentalState)
+            if (barSettings.ShowAggressive)
             {
-                if (barSettings.ShowAggressive)
+                barIconList.Add(new IconEntryBar(Icon.Aggressive, Textures.ColVermillion, null));
+            }
+
+            if (psiSettings.ShowAggressive)
+            {
+                psiIconList.Add(new IconEntryPSI(Icon.Aggressive, Textures.ColVermillion, viewOpacityCrit));
+            }
+
+            // Give Up Exit
+            if (_mentalSanity == MentalStateDefOf.PanicFlee)
+            {
+                if (barSettings.ShowLeave)
                 {
-                    barIconList.Add(new IconEntryBar(Icon.Aggressive, Textures.ColVermillion, null));
+                    barIconList.Add(new IconEntryBar(Icon.Leave, Textures.ColVermillion, null));
                 }
 
-                if (psiSettings.ShowAggressive)
+                if (psiSettings.ShowLeave)
                 {
-                    psiIconList.Add(new IconEntryPSI(Icon.Aggressive, Textures.ColVermillion, viewOpacityCrit));
+                    psiIconList.Add(new IconEntryPSI(Icon.Leave, Textures.ColVermillion, viewOpacityCrit));
+                }
+            }
+
+            // Daze Wander
+            if (_mentalSanity == MentalStateDefOf.Wander_Sad)
+            {
+                if (barSettings.ShowDazed)
+                {
+                    // + MentalStateDefOf.WanderPsychotic
+                    barIconList.Add(new IconEntryBar(Icon.Dazed, Textures.ColYellow, null));
                 }
 
-                // Give Up Exit
-                if (_mentalSanity == MentalStateDefOf.PanicFlee)
+                if (psiSettings.ShowDazed)
                 {
-                    if (barSettings.ShowLeave)
-                    {
-                        barIconList.Add(new IconEntryBar(Icon.Leave, Textures.ColVermillion, null));
-                    }
+                    // + MentalStateDefOf.WanderPsychotic
+                    psiIconList.Add(new IconEntryPSI(Icon.Dazed, Textures.ColYellow, viewOpacityCrit));
+                }
+            }
 
-                    if (psiSettings.ShowLeave)
-                    {
-                        psiIconList.Add(new IconEntryPSI(Icon.Leave, Textures.ColVermillion, viewOpacityCrit));
-                    }
+            // PanicFlee
+            if (_mentalSanity == MentalStateDefOf.PanicFlee)
+            {
+                if (barSettings.ShowPanic)
+                {
+                    barIconList.Add(new IconEntryBar(Icon.Panic, Textures.ColYellow, null));
                 }
 
-                // Daze Wander
-                if (_mentalSanity == MentalStateDefOf.Wander_Sad)
+                if (psiSettings.ShowPanic)
                 {
-                    if (barSettings.ShowDazed)
-                    {
-                        // + MentalStateDefOf.WanderPsychotic
-                        barIconList.Add(new IconEntryBar(Icon.Dazed, Textures.ColYellow, null));
-                    }
-
-                    if (psiSettings.ShowDazed)
-                    {
-                        // + MentalStateDefOf.WanderPsychotic
-                        psiIconList.Add(new IconEntryPSI(Icon.Dazed, Textures.ColYellow, viewOpacityCrit));
-                    }
-                }
-
-                // PanicFlee
-                if (_mentalSanity == MentalStateDefOf.PanicFlee)
-                {
-                    if (barSettings.ShowPanic)
-                    {
-                        barIconList.Add(new IconEntryBar(Icon.Panic, Textures.ColYellow, null));
-                    }
-
-                    if (psiSettings.ShowPanic)
-                    {
-                        psiIconList.Add(new IconEntryPSI(Icon.Panic, Textures.ColYellow, viewOpacityCrit));
-                    }
+                    psiIconList.Add(new IconEntryPSI(Icon.Panic, Textures.ColYellow, viewOpacityCrit));
                 }
             }
         }
@@ -771,28 +733,25 @@ public class CompPSI : ThingComp
             _array = GameComponentPSI.PawnCapacities;
             foreach (var pawnCapacityDef in _array)
             {
+                var level = health?.capacities?.GetLevel(pawnCapacityDef) ?? 1f;
+                if (!(level < efficiency))
                 {
-                    // if (pawnCapacityDef != PawnCapacityDefOf.Consciousness)
-                    var level = health?.capacities?.GetLevel(pawnCapacityDef) ?? 1f;
-                    if (!(level < efficiency))
-                    {
-                        continue;
-                    }
-
-                    if (efficiencyTip.NullOrEmpty())
-                    {
-                        efficiencyTip = "PSI.Efficiency".Translate() + ": " + pawnCapacityDef.LabelCap + " "
-                                        + level.ToStringPercent();
-                    }
-                    else
-                    {
-                        efficiencyTip += "\n" + "PSI.Efficiency".Translate() + ": " + pawnCapacityDef.LabelCap
-                                         + " " + level.ToStringPercent();
-                    }
-
-                    efficiencyTotal = Mathf.Min(level, efficiencyTotal);
-                    b = true;
+                    continue;
                 }
+
+                if (efficiencyTip.NullOrEmpty())
+                {
+                    efficiencyTip = "PSI.Efficiency".Translate() + ": " + pawnCapacityDef.LabelCap + " "
+                                    + level.ToStringPercent();
+                }
+                else
+                {
+                    efficiencyTip += "\n" + "PSI.Efficiency".Translate() + ": " + pawnCapacityDef.LabelCap
+                                     + " " + level.ToStringPercent();
+                }
+
+                efficiencyTotal = Mathf.Min(level, efficiencyTotal);
+                b = true;
             }
 
             if (b)
@@ -812,7 +771,7 @@ public class CompPSI : ThingComp
                 }
             }
 
-            if (health.hediffSet != null)
+            if (health?.hediffSet != null)
             {
                 hediffs = health.hediffSet.hediffs;
 
@@ -894,7 +853,7 @@ public class CompPSI : ThingComp
                     }
                 }
 
-                if ((health?.hediffSet?.AnyHediffMakesSickThought ?? false) && !Pawn.Destroyed)
+                if ((health.hediffSet?.AnyHediffMakesSickThought ?? false) && !Pawn.Destroyed)
                 {
                     if (hediffs != null)
                     {
@@ -975,8 +934,6 @@ public class CompPSI : ThingComp
                             {
                                 _diseaseDisappearance = compImmunizable.Immunity;
                             }
-
-                            // break;
                         }
                     }
 
@@ -1012,7 +969,7 @@ public class CompPSI : ThingComp
                     }
                 }
             }
-            else if (health.summaryHealth?.SummaryHealthPercent < 1f)
+            else if (health?.summaryHealth?.SummaryHealthPercent < 1f)
             {
                 string tooltip = "Health".Translate() + ": "
                                                       + health.summaryHealth.SummaryHealthPercent.ToStringPercent();
@@ -1111,20 +1068,14 @@ public class CompPSI : ThingComp
                 appareltip = appareltip == null ? apparelTooltip : $"{appareltip}\n{apparelTooltip}";
             }
 
-            if (barAp)
+            if (barAp && barSettings.ShowApparelHealth)
             {
-                if (barSettings.ShowApparelHealth)
-                {
-                    barIconList.Add(new IconEntryBar(Icon.ApparelHealth, Textures.ColVermillion, appareltip));
-                }
+                barIconList.Add(new IconEntryBar(Icon.ApparelHealth, Textures.ColVermillion, appareltip));
             }
 
-            if (psiAp)
+            if (psiAp && psiSettings.ShowApparelHealth)
             {
-                if (psiSettings.ShowApparelHealth)
-                {
-                    psiIconList.Add(new IconEntryPSI(Icon.ApparelHealth, Textures.ColVermillion, viewOpacity));
-                }
+                psiIconList.Add(new IconEntryPSI(Icon.ApparelHealth, Textures.ColVermillion, viewOpacity));
             }
         }
 
@@ -1202,68 +1153,59 @@ public class CompPSI : ThingComp
         }
 
         // Night Owl
-        if (_isNightOwl)
+        if (_isNightOwl && GetThought(
+                ThoughtDefOf.NightOwlDuringTheDay,
+                out _nightOwlUnhappy,
+                out _nightOwlTip,
+                out _nightOwlMoodOffset))
         {
-            if (GetThought(
-                    ThoughtDefOf.NightOwlDuringTheDay,
-                    out _nightOwlUnhappy,
-                    out _nightOwlTip,
-                    out _nightOwlMoodOffset))
+            var moodOffset = _nightOwlMoodOffset.MoodOffsetColor();
+            if (barSettings.ShowNightOwl)
             {
-                var moodOffset = _nightOwlMoodOffset.MoodOffsetColor();
-                if (barSettings.ShowNightOwl)
-                {
-                    barIconList.Add(new IconEntryBar(Icon.NightOwl, moodOffset, _nightOwlTip));
-                }
+                barIconList.Add(new IconEntryBar(Icon.NightOwl, moodOffset, _nightOwlTip));
+            }
 
-                if (psiSettings.ShowNightOwl)
-                {
-                    psiIconList.Add(new IconEntryPSI(Icon.NightOwl, moodOffset, viewOpacityCrit));
-                }
+            if (psiSettings.ShowNightOwl)
+            {
+                psiIconList.Add(new IconEntryPSI(Icon.NightOwl, moodOffset, viewOpacityCrit));
             }
         }
 
         // Greedy
-        if (_hasGreedyTrait)
+        if (_hasGreedyTrait && GetThought(
+                ThoughtDefOf.Greedy,
+                out _greedyThought,
+                out _greedyTooltip,
+                out _greedyMoodOffset))
         {
-            if (GetThought(
-                    ThoughtDefOf.Greedy,
-                    out _greedyThought,
-                    out _greedyTooltip,
-                    out _greedyMoodOffset))
+            var moodOffsetColor = _greedyMoodOffset.MoodOffsetColor();
+            if (barSettings.ShowGreedy)
             {
-                var moodOffsetColor = _greedyMoodOffset.MoodOffsetColor();
-                if (barSettings.ShowGreedy)
-                {
-                    barIconList.Add(new IconEntryBar(Icon.Greedy, moodOffsetColor, _greedyTooltip));
-                }
+                barIconList.Add(new IconEntryBar(Icon.Greedy, moodOffsetColor, _greedyTooltip));
+            }
 
-                if (psiSettings.ShowGreedy)
-                {
-                    psiIconList.Add(new IconEntryPSI(Icon.Greedy, moodOffsetColor, viewOpacity));
-                }
+            if (psiSettings.ShowGreedy)
+            {
+                psiIconList.Add(new IconEntryPSI(Icon.Greedy, moodOffsetColor, viewOpacity));
             }
         }
 
         // Jealous
-        if (_hasJealousTrait)
+        if (_hasJealousTrait && GetThought(
+                ThoughtDefOf.Jealous,
+                out _jealousThought,
+                out _jealousTooltip,
+                out _jealousMoodOffset))
         {
-            if (GetThought(
-                    ThoughtDefOf.Jealous,
-                    out _jealousThought,
-                    out _jealousTooltip,
-                    out _jealousMoodOffset))
+            var moodOffset = _jealousMoodOffset.MoodOffsetColor();
+            if (barSettings.ShowJealous)
             {
-                var moodOffset = _jealousMoodOffset.MoodOffsetColor();
-                if (barSettings.ShowJealous)
-                {
-                    barIconList.Add(new IconEntryBar(Icon.Jealous, moodOffset, _jealousTooltip));
-                }
+                barIconList.Add(new IconEntryBar(Icon.Jealous, moodOffset, _jealousTooltip));
+            }
 
-                if (psiSettings.ShowJealous)
-                {
-                    psiIconList.Add(new IconEntryPSI(Icon.Jealous, moodOffset, viewOpacity));
-                }
+            if (psiSettings.ShowJealous)
+            {
+                psiIconList.Add(new IconEntryPSI(Icon.Jealous, moodOffset, viewOpacity));
             }
         }
 
@@ -1430,142 +1372,7 @@ public class CompPSI : ThingComp
             }
         }
 
-        // Log.Message(this.PSIPawn.LabelShort + " icons to be displayed: ");
-        // foreach (IconEntryBar entry in barIconList)
-        // {
-        // Log.Message(entry.icon + " - " + entry.tooltip);
-        // }
         BarIconList = barIconList.OrderBy(x => x.Icon).ToList();
         PSIIconList = psiIconList.OrderBy(x => x.Icon).ToList();
     }
-
-    /*
-            public override void PostDraw()
-            {
-                base.PostDraw();
-
-                SettingsPSI psiSettings = PSISettings;
-                float viewOpacity = psiSettings.IconOpacity;
-
-                int iconNum = 0;
-
-                Vector3 bodyLoc = pawn.DrawPos;
-
-                // Target Point
-                if (psiSettings.ShowTargetPoint && TargetPos != Vector3.zero)
-                {
-                    if (psiSettings.UseColoredTarget)
-                    {
-                        Color skinColor = pawn.story.SkinColor;
-                        Color hairColor = pawn.story.hairColor;
-
-                        if (skinMat == null)
-                        {
-                            return;
-                        }
-
-                        if (hairMat == null)
-                        {
-                            return;
-                        }
-
-                        DrawIcon_posOffset(TargetPos, Vector3.zero, skinMat, skinColor, 1f);
-                        DrawIcon_posOffset(TargetPos, Vector3.zero, hairMat, hairColor, 1f);
-                    }
-                    else
-                    {
-                        if (targetMat == null)
-                        {
-                            return;
-                        }
-
-                        DrawIcon_posOffset(TargetPos, Vector3.zero, targetMat, ColorNeutralStatus, viewOpacity);
-                    }
-                }
-
-                // Drafted
-                if (psiSettings.ShowDraft && pawn.Drafted)
-                {
-                    if (isPacifist)
-                    {
-                        DrawIconOnColonist(bodyLoc, ref iconNum, Icon.Pacific, ColYellow, ViewOpacityCrit);
-                    }
-                    else
-                    {
-                        DrawIconOnColonist(bodyLoc, ref iconNum, Icon.Draft, ColVermillion, ViewOpacityCrit);
-                    }
-                }
-
-                List<IconEntryPSI> drawIconEntries = PSIIconList;
-                if (!drawIconEntries.NullOrEmpty())
-                {
-                    for (int index = 0; index < drawIconEntries.Count; index++)
-                    {
-                        IconEntryPSI iconEntryBar = drawIconEntries[index];
-                        DrawIconOnColonist(bodyLoc, iconEntryBar, index + iconNum);
-                    }
-                }
-            }
-            */
-
-    /*
-            public override void PostDraw()
-            {
-                base.PostDraw();
-
-                PawnStats pawnstats = this.PSIPawn.GetPawnStats();
-                Vector3 bodyPos = this.PSIPawn.DrawPos;
-                if (this.PSIIconList.NullOrEmpty())
-                {
-                    return;
-                }
-
-                if (PSI.PSI.PSIMaterials[0].NullOrBad())
-                {
-                    PSI.PSI.Reinit(false, true, false);
-                }
-
-                for (int index = 0; index < this.PSIIconList.Count; index++)
-                {
-                    var entry = this.PSIIconList[index];
-                    Vector3 posOffset = PSI.PSI.IconPosVectorsPSI[index];
-                    Material material = PSI.PSI.PSIMaterials[entry.icon];
-
-                    float opacity = entry.opacity;
-
-                    entry.color.a = opacity;
-                    material.color = entry.color;
-                    Vector2 vectorAtBody;
-
-                    float worldScale = PSI.PSI.WorldScale;
-                    if (Settings.PSISettings.IconsScreenScale)
-                    {
-                        worldScale = 45f;
-                        vectorAtBody = bodyPos.MapToUIPosition();
-                        vectorAtBody.x += posOffset.x * 45f;
-                        vectorAtBody.y -= posOffset.z * 45f;
-                    }
-                    else
-                    {
-                        vectorAtBody = (bodyPos + posOffset).MapToUIPosition();
-                    }
-
-                    float num2 = worldScale * (Settings.PSISettings.IconSizeMult * 0.5f);
-
-                    // On Colonist
-                    Rect iconRect = new Rect(
-                        vectorAtBody.x,
-                        vectorAtBody.y,
-                        num2 * Settings.PSISettings.IconSize,
-                        num2 * Settings.PSISettings.IconSize);
-                    iconRect.x -= iconRect.width * 0.5f;
-                    iconRect.y -= iconRect.height * 0.5f;
-
-                    Graphics.DrawTexture(iconRect, ColonistBarTextures.BGTexIconPSI);
-                    Graphics.DrawTexture(iconRect, material.mainTexture);
-
-                    Log.Message("Drawing at " + this.PSIPawn + " - " + iconRect);
-                }
-            }
-            */
 }

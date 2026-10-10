@@ -128,7 +128,7 @@ public class ColonistBarDrawLocsFinder_Kf
         }
     }
 
-    private int CalculateGroupsCount()
+    private static int CalculateGroupsCount()
     {
         var entries = ColonistBar_KF.BarHelperKF.Entries;
         var num = -1;
@@ -147,8 +147,6 @@ public class ColonistBarDrawLocsFinder_Kf
         return num2;
     }
 
-    //   private bool horizontal = true;
-
     private float FindBestScale(out bool onlyOneRow, out int maxPerGlobalRow)
     {
         var bestScale = 1f;
@@ -156,7 +154,6 @@ public class ColonistBarDrawLocsFinder_Kf
         var groupsCount = CalculateGroupsCount();
         while (true)
         {
-            // float num3 = (ColonistBar.BaseSize.x + 24f) * num;
             var neededPerEntry = (ColonistBar_KF.BaseSize.x + ColonistBar_KF.WidthSpacingHorizontal) * bestScale;
             var availableScreen = MaxColonistBarWidth - ((groupsCount - 1) * 25f * bestScale);
 

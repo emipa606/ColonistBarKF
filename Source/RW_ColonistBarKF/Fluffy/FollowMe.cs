@@ -139,26 +139,6 @@ public class FollowMe : GameComponent
         }
     }
 
-    // public override void GameComponentOnGUI()
-    // {
-    // if (Current.ProgramState != ProgramState.Playing)
-    // return; // gamecomp is already active in the 'setup' stage, but follow me shouldnt be.
-    // if (Event.current.type == EventType.mouseUp &&
-    // Event.current.button == 1)
-    // {
-    // // get mouseposition, invert y axis (because UI has origin in top left, Input in bottom left).
-    // Vector3 pos = Input.mousePosition;
-    // pos.y = Screen.height - pos.y;
-    // Thing thing = Find.ColonistBar.ColonistOrCorpseAt(pos);
-    // if (thing != null)
-    // {
-    // // start following
-    // TryStartFollow(thing);
-    // // use event so it doesn't bubble through
-    // Event.current.Use();
-    // }
-    // }
-    // }
     public override void GameComponentUpdate()
     {
         if (!_enabled)
@@ -301,7 +281,7 @@ public class FollowMe : GameComponent
         }
     }
 
-    private void CheckCameraJump()
+    private static void CheckCameraJump()
     {
         // to avoid cancelling the following immediately after it starts, allow the camera to move to the followed thing once
         // before starting to compare positions
@@ -333,7 +313,7 @@ public class FollowMe : GameComponent
         }
     }
 
-    private void CheckScreenEdgeScroll()
+    private static void CheckScreenEdgeScroll()
     {
         if (!Prefs.EdgeScreenScroll || MouseOverUI)
         {

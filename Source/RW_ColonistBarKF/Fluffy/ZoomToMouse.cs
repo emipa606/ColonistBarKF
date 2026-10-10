@@ -35,7 +35,7 @@ public class ZoomToMouse : GameComponent
     {
     }
 
-    private Vector3 CurrentMouseMapPosition => UI.MouseMapPosition();
+    private static Vector3 CurrentMouseMapPosition => UI.MouseMapPosition();
 
     private Vector3 CurrentRealPosition => (Vector3)_curPos.Invoke(Current.CameraDriver, null);
 

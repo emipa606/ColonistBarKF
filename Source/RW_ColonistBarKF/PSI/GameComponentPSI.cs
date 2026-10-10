@@ -56,16 +56,11 @@ public class GameComponentPSI : GameComponent
             {
                 PSIMaterials = new Materials(Settings.PSISettings.IconSet);
 
-                // PSISettings SettingsPSI =
-                // XmlLoader.ItemFromXmlFile<PSISettings>(GenFilePaths.CoreModsFolderPath + "/RW_PawnStateIcons/Textures/UI/Overlays/PawnStateIcons/" + PSI.SettingsPSI.IconSet + "/iconset.cfg");
-                // PSI.PSISettings.IconSizeMult = SettingsPSI.IconSizeMult;
                 PSIMaterials.ReloadTextures(true);
 
                 SkinMat = PSIMaterials[Icon.TargetSkin];
                 HairMat = PSIMaterials[Icon.TargetHair];
                 TargetMat = PSIMaterials[Icon.Target];
-
-                // Log.Message(GenFilePaths.CoreModsFolderPath + "/RW_PawnStateIcons/Textures/UI/Overlays/PawnStateIcons/" + ColBarSettings.IconSet + "/iconset.cfg");
             });
         }
     }
@@ -115,7 +110,6 @@ public class GameComponentPSI : GameComponent
                 continue;
             }
 
-            // if (useGUILayout)
             if (pawn.RaceProps.Animal)
             {
                 if (Settings.PSISettings.UsePSIOnAnimals)
@@ -147,25 +141,6 @@ public class GameComponentPSI : GameComponent
         }
     }
 
-    // public override void GameComponentTick()
-    // {
-    // // Scans the map for new pawns
-    // if (Current.ProgramState != ProgramState.Playing)
-    // {
-    // return;
-    // }
-    // if (!Settings.ColBarSettings.UsePSI && !Settings.PSISettings.UsePSI)
-    // {
-    // return;
-    // }
-    // this._fDelta += Time.fixedDeltaTime;
-    // if (this._fDelta < 5)
-    // {
-    // return;
-    // }
-    // this._fDelta = 0.0;
-    // }
-
     public override void GameComponentUpdate()
     {
         if (Input.GetKeyUp(KeyBindingDefOf.ToggleScreenshotMode.MainKey))
@@ -186,37 +161,34 @@ public class GameComponentPSI : GameComponent
         var iconNum = 0;
         var bodyLoc = animal.DrawPos;
 
-        if (animal.Faction?.IsPlayer == true)
+        if (animal.Faction?.IsPlayer == true && animal.health.HasHediffsNeedingTend())
         {
-            if (animal.health.HasHediffsNeedingTend())
+            if (animal.health?.hediffSet != null)
             {
-                if (animal.health?.hediffSet != null)
-                {
-                    var hediffSetBleedRateTotal = animal.health.hediffSet.BleedRateTotal;
+                var hediffSetBleedRateTotal = animal.health.hediffSet.BleedRateTotal;
 
-                    if (hediffSetBleedRateTotal > 0.01f)
-                    {
-                        PSIDrawer.DrawIconOnColonist(
-                            bodyLoc,
-                            ref iconNum,
-                            Icon.Bloodloss,
-                            Statics.GradientRedAlertToNeutral.Evaluate(1.0f - hediffSetBleedRateTotal),
-                            Settings.ViewOpacityCrit);
-                    }
+                if (hediffSetBleedRateTotal > 0.01f)
+                {
+                    PSIDrawer.DrawIconOnColonist(
+                        bodyLoc,
+                        ref iconNum,
+                        Icon.Bloodloss,
+                        Statics.GradientRedAlertToNeutral.Evaluate(1.0f - hediffSetBleedRateTotal),
+                        Settings.ViewOpacityCrit);
                 }
+            }
 
-                if (animal.health?.summaryHealth != null)
+            if (animal.health?.summaryHealth != null)
+            {
+                var summaryHealthSummaryHealthPercent = 1f - animal.health.summaryHealth.SummaryHealthPercent;
+                if (summaryHealthSummaryHealthPercent > 0.01f)
                 {
-                    var summaryHealthSummaryHealthPercent = 1f - animal.health.summaryHealth.SummaryHealthPercent;
-                    if (summaryHealthSummaryHealthPercent > 0.01f)
-                    {
-                        PSIDrawer.DrawIconOnColonist(
-                            bodyLoc,
-                            ref iconNum,
-                            Icon.Health,
-                            Statics.Gradient4.Evaluate(summaryHealthSummaryHealthPercent),
-                            Settings.ViewOpacityCrit);
-                    }
+                    PSIDrawer.DrawIconOnColonist(
+                        bodyLoc,
+                        ref iconNum,
+                        Icon.Health,
+                        Statics.Gradient4.Evaluate(summaryHealthSummaryHealthPercent),
+                        Settings.ViewOpacityCrit);
                 }
             }
         }
@@ -304,7 +276,6 @@ public class GameComponentPSI : GameComponent
 
     private static void DrawColonistRelationIconsPSI([NotNull] Pawn pawn)
     {
-        // Log.Message("Begin Drawing");
         if (pawn.Dead || !pawn.Spawned || pawn.holdingOwner == null || pawn.Map == null)
         {
             return;
@@ -317,42 +288,33 @@ public class GameComponentPSI : GameComponent
             return;
         }
 
-        // Log.Message("Relations checked");
         if (!pawnStats.HasRelationWithColonist)
         {
             return;
         }
 
-        // Log.Message("Has relation");
         var iconNum = 0;
 
         // Pawn is no colonist, thus no further stat checks
         var bodyLoc = pawn.DrawPos;
+        var hediffSetBleedRateTotal = pawn.health.hediffSet.BleedRateTotal;
+
+        if (hediffSetBleedRateTotal > 0.01f)
         {
-            var hediffSetBleedRateTotal = pawn.health.hediffSet.BleedRateTotal;
-
-            if (hediffSetBleedRateTotal > 0.01f)
-            {
-                PSIDrawer.DrawIconOnColonist(
-                    bodyLoc,
-                    ref iconNum,
-                    Icon.Bloodloss,
-                    Statics.GradientRedAlertToNeutral.Evaluate(1.0f - hediffSetBleedRateTotal),
-                    Settings.ViewOpacityCrit);
-            }
-
-            var color = Statics.Gradient4.Evaluate(1f - pawn.health.summaryHealth.SummaryHealthPercent);
             PSIDrawer.DrawIconOnColonist(
                 bodyLoc,
                 ref iconNum,
-                Icon.Health,
-                color,
+                Icon.Bloodloss,
+                Statics.GradientRedAlertToNeutral.Evaluate(1.0f - hediffSetBleedRateTotal),
                 Settings.ViewOpacityCrit);
         }
-    }
 
-    // private static bool HasThought(List<Thought> thoughts, ThoughtDef tdef)
-    // {
-    // return thoughts.Any(thought => thought.def == tdef);
-    // }
+        var color = Statics.Gradient4.Evaluate(1f - pawn.health.summaryHealth.SummaryHealthPercent);
+        PSIDrawer.DrawIconOnColonist(
+            bodyLoc,
+            ref iconNum,
+            Icon.Health,
+            color,
+            Settings.ViewOpacityCrit);
+    }
 }

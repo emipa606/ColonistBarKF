@@ -11,9 +11,6 @@ namespace ColonistBarKF.Bar;
 // ReSharper disable once InconsistentNaming
 public class ColBarHelper_KF : IExposable
 {
-    [NotNull] private readonly List<Map> _tmpMaps = [];
-
-    [NotNull] private readonly List<EntryKF> cachedEntries = [];
     [NotNull] public readonly List<Pawn> TmpCaravanPawns = [];
 
     [NotNull] public readonly List<Caravan> TmpCaravans = [];
@@ -25,6 +22,9 @@ public class ColBarHelper_KF : IExposable
     [NotNull] public readonly List<Pair<Thing, Map>> TmpColonistsWithMap = [];
 
     [NotNull] public readonly List<Thing> TmpMapColonistsOrCorpsesInScreenRect = [];
+    [NotNull] private readonly List<Map> _tmpMaps = [];
+
+    [NotNull] private readonly List<EntryKF> cachedEntries = [];
 
     public float CachedScale;
 
@@ -144,42 +144,46 @@ public class ColBarHelper_KF : IExposable
             return;
         }
 
-        var num2 = pawn2?.playerSettings.displayOrder ?? pawn3.playerSettings.displayOrder + 1;
-        for (var j = 0; j < cachedEntries.Count; j++)
+        if (pawn3 != null)
         {
-            var pawn4 = cachedEntries[j].pawn;
-            if (pawn4 == null)
+            var num2 = pawn2?.playerSettings.displayOrder ?? pawn3.playerSettings.displayOrder + 1;
+            for (var j = 0; j < cachedEntries.Count; j++)
             {
-                continue;
-            }
-
-            if (pawn4.playerSettings.displayOrder == num2)
-            {
-                if (pawn2 == null || cachedEntries[j].group != entryGroup)
+                var pawn4 = cachedEntries[j].pawn;
+                if (pawn4 == null)
                 {
                     continue;
                 }
 
-                if (pawn4.thingIDNumber < pawn2.thingIDNumber)
+                if (pawn4.playerSettings.displayOrder == num2)
                 {
-                    pawn4.playerSettings.displayOrder--;
+                    if (pawn2 == null || cachedEntries[j].group != entryGroup)
+                    {
+                        continue;
+                    }
+
+                    if (pawn4.thingIDNumber < pawn2.thingIDNumber)
+                    {
+                        pawn4.playerSettings.displayOrder--;
+                    }
+                    else
+                    {
+                        pawn4.playerSettings.displayOrder++;
+                    }
                 }
-                else
+                else if (pawn4.playerSettings.displayOrder > num2)
                 {
                     pawn4.playerSettings.displayOrder++;
                 }
+                else
+                {
+                    pawn4.playerSettings.displayOrder--;
+                }
             }
-            else if (pawn4.playerSettings.displayOrder > num2)
-            {
-                pawn4.playerSettings.displayOrder++;
-            }
-            else
-            {
-                pawn4.playerSettings.displayOrder--;
-            }
+
+            pawn.playerSettings.displayOrder = num2;
         }
 
-        pawn.playerSettings.displayOrder = num2;
         HarmonyPatches.MarkColonistsDirty_Postfix();
         MainTabWindowUtility.NotifyAllPawnTables_PawnsChanged();
     }
@@ -248,8 +252,6 @@ public class ColBarHelper_KF : IExposable
             case SettingsColonistBar.SortByWhat.mood:
             {
                 tmpColonists.SortBy(x => x.needs?.mood?.CurInstantLevelPercentage ?? 0f);
-
-                // tmpColonists.SortBy(x => x.needs.mood.CurLevelPercentage);
                 break;
             }
             //inverted the order, the melee goes to the end of the list
@@ -434,10 +436,9 @@ public class ColBarHelper_KF : IExposable
                              .Select(spawnedPawn => spawnedPawn.carryTracker.CarriedThing as Corpse).Where(corpse =>
                                  corpse != null && !corpse.IsDessicated() && corpse.InnerPawn.IsColonist))
                 {
-                    tmpPawns.Add(corpse.InnerPawn);
+                    tmpPawns.Add(corpse?.InnerPawn);
                 }
 
-                // tmpPawns.SortBy((Pawn x) => x.thingIDNumber);
                 if (Settings.BarSettings.SortBy == SettingsColonistBar.SortByWhat.vanilla)
                 {
                     PlayerPawnsDisplayOrderUtility.Sort(tmpPawns);
@@ -481,7 +482,6 @@ public class ColBarHelper_KF : IExposable
                 tmpPawns.Clear();
                 tmpPawns.AddRange(caravan.PawnsListForReading);
 
-                // tmpPawns.SortBy((Pawn x) => x.thingIDNumber);
                 if (Settings.BarSettings.SortBy == SettingsColonistBar.SortByWhat.vanilla)
                 {
                     PlayerPawnsDisplayOrderUtility.Sort(tmpPawns);
@@ -521,7 +521,6 @@ public class ColBarHelper_KF : IExposable
             }
         }
 
-        // RecacheDrawLocs();
         ColonistBar_KF.Drawer.Notify_RecachedEntries();
         tmpPawns.Clear();
         _tmpMaps.Clear();

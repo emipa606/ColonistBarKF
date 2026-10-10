@@ -69,9 +69,6 @@ public static class BarIconDrawer
             if (settings.IconsHorizontal)
             {
                 (num1, num2) = (num2, num1);
-
-                // num2 = index / ColBarSettings.IconsInColumn;
-                // num1 = index % ColBarSettings.IconsInColumn;
             }
 
             _iconPosRectsBar[index] = new Vector3(-num1, 3f, num2);
@@ -87,7 +84,6 @@ public static class BarIconDrawer
         int rowCount,
         [CanBeNull] string tooltip = null)
     {
-        // Widgets.DrawBoxSolid(rect, Color.cyan);
         color.a *= rectAlpha;
         var guiColor = GUI.color;
         guiColor.a = rectAlpha;
@@ -122,14 +118,10 @@ public static class BarIconDrawer
                 break;
         }
 
-        // iconRect.x += (-0.5f * CBKF.ColBarSettings.IconMarginX - 0.5f  * CBKF.ColBarSettings.IconOffsetX) * iconRect.width;
-        // iconRect.y -= (-0.5f * CBKF.ColBarSettings.IconDistanceY + 0.5f  * CBKF.ColBarSettings.IconOffsetY) * iconRect.height;
         iconRect.x += Settings.BarSettings.IconOffsetX * posOffset.x * size;
         iconRect.y -= Settings.BarSettings.IconOffsetY * posOffset.z * iconRect.height;
 
         // On Colonist
-        // iconRect.x -= iconRect.width * 0.5f;
-        // iconRect.y -= iconRect.height * 0.5f;
         GUI.DrawTexture(iconRect, Textures.BgTexIconPSI);
         GUI.color = color;
 
@@ -218,14 +210,10 @@ public static class BarIconDrawer
                 break;
         }
 
-        // iconRect.x += (-0.5f * CBKF.ColBarSettings.IconMarginX - 0.5f  * CBKF.ColBarSettings.IconOffsetX) * iconRect.width;
-        // iconRect.y -= (-0.5f * CBKF.ColBarSettings.IconDistanceY + 0.5f  * CBKF.ColBarSettings.IconOffsetY) * iconRect.height;
         iconRect.x += Settings.BarSettings.IconOffsetX * posOffset.x * size;
         iconRect.y -= Settings.BarSettings.IconOffsetY * posOffset.z * iconRect.height;
 
         // On Colonist
-        // iconRect.x -= iconRect.width * 0.5f;
-        // iconRect.y -= iconRect.height * 0.5f;
         GUI.DrawTexture(iconRect, Textures.BgTexIconPSI);
         GUI.color = iconEntryBar.Color;
 

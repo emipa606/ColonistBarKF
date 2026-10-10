@@ -135,11 +135,6 @@ internal static class HarmonyPatches
             null,
             new HarmonyMethod(typeof(HarmonyPatches), nameof(Pawn_Resurrected_Postfix)));
 
-        // NOT WORKING, FollowMe immediatly cancels if this is active
-        // harmony.Patch(
-        // AccessTools.Method(typeof(CameraDriver), nameof(CameraDriver.JumpToCurrentMapLoc), new[] { typeof(Vector3) }),
-        // new HarmonyMethod(typeof(HarmonyPatches), nameof(StopFollow_Prefix)),
-        // null);
         harmony.Patch(
             AccessTools.Method(
                 typeof(WorldCameraDriver),
@@ -206,8 +201,6 @@ internal static class HarmonyPatches
     {
         ColonistBar_KF.RecalcSizes();
         ColonistBar_KF.BarHelperKF.EntriesDirty = true;
-
-        // Log.Message("Colonists marked dirty.01");
     }
 
     private static bool CaravanMemberCaravanAt_Prefix([CanBeNull] ref Caravan __result, Vector2 at)
@@ -376,12 +369,10 @@ internal static class HarmonyPatches
         if (innerPawn.Faction == Faction.OfPlayer && Current.ProgramState == ProgramState.Playing)
         {
             EntriesDirty_Postfix();
-
-            // Log.Message("Colonists marked dirty.x07");
         }
     }
 
-    private static void NotifyColonistBarIfColonistCorpse_Postfix([NotNull] Thing __instance)
+    private static void NotifyColonistBarIfColonistCorpse_Postfix([NotNull] Thing thing)
     {
         if (Current.ProgramState != ProgramState.Playing)
         {
@@ -389,7 +380,7 @@ internal static class HarmonyPatches
         }
 
 
-        if (__instance is not Corpse corpse)
+        if (thing is not Corpse corpse)
         {
             return;
         }

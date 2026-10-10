@@ -23,15 +23,14 @@ public class SettingsPSI
 
     [NotNull] public string IconSet = "default";
 
+    public float IconSize = 1f;
+
     public bool IconsHorizontal;
 
     public int IconsInColumn = 3;
 
-    public float IconSize = 1f;
-
     public bool IconsScreenScale = true;
 
-    // TODO: A18 remove
     public float LimitApparelHealthLess = 0.5f;
 
     public float LimitBleedMult = 3f;
@@ -40,7 +39,6 @@ public class SettingsPSI
 
     public float LimitEfficiencyLess = 0.33f;
 
-    // public float LimitMoodLess = 0.25f;
     public float LimitFoodLess = 0.25f;
 
     public float LimitRestLess = 0.25f;
@@ -98,8 +96,6 @@ public class SettingsPSI
     public bool ShowProsthophile = true;
 
     public bool ShowProsthophobe = true;
-
-    // public bool ShowMarriage = true;
     public bool ShowPyromaniac = true;
 
     public bool ShowRelationsOnStrangers = true;

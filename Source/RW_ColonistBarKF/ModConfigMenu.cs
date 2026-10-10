@@ -87,12 +87,6 @@ public class ColonistBarKfSettings : Window
         "PSI.Settings.IconButton".Translate(), "PSI.Settings.SensitivityButton".Translate()
     ];
 
-    private int _moodBarPositionInt;
-
-    private int _psiBarPositionInt;
-
-    private int _psiPositionInt;
-
     private Vector2 _scrollPositionBase;
 
     private Vector2 _scrollPositionPSI;
@@ -126,23 +120,23 @@ public class ColonistBarKfSettings : Window
             switch (Settings.BarSettings.MoodBarPos)
             {
                 case Position.Alignment.Left:
-                    _moodBarPositionInt = 0;
+                    field = 0;
                     break;
 
                 case Position.Alignment.Right:
-                    _moodBarPositionInt = 1;
+                    field = 1;
                     break;
 
                 case Position.Alignment.Top:
-                    _moodBarPositionInt = 2;
+                    field = 2;
                     break;
 
                 case Position.Alignment.Bottom:
-                    _moodBarPositionInt = 3;
+                    field = 3;
                     break;
             }
 
-            return _moodBarPositionInt;
+            return field;
         }
 
         set
@@ -170,7 +164,7 @@ public class ColonistBarKfSettings : Window
                     break;
             }
 
-            _moodBarPositionInt = value;
+            field = value;
         }
     }
 
@@ -180,25 +174,25 @@ public class ColonistBarKfSettings : Window
         {
             if (Settings.BarSettings.ColBarPSIIconPos == Position.Alignment.Left)
             {
-                _psiBarPositionInt = 0;
+                field = 0;
             }
 
             if (Settings.BarSettings.ColBarPSIIconPos == Position.Alignment.Right)
             {
-                _psiBarPositionInt = 1;
+                field = 1;
             }
 
             if (Settings.BarSettings.ColBarPSIIconPos == Position.Alignment.Top)
             {
-                _psiBarPositionInt = 2;
+                field = 2;
             }
 
             if (Settings.BarSettings.ColBarPSIIconPos == Position.Alignment.Bottom)
             {
-                _psiBarPositionInt = 3;
+                field = 3;
             }
 
-            return _psiBarPositionInt;
+            return field;
         }
 
         set
@@ -239,7 +233,7 @@ public class ColonistBarKfSettings : Window
                     break;
             }
 
-            _psiBarPositionInt = value;
+            field = value;
         }
     }
 
@@ -249,30 +243,30 @@ public class ColonistBarKfSettings : Window
         {
             if (Settings.PSISettings.IconAlignment == 0)
             {
-                _psiPositionInt = 0;
+                field = 0;
             }
 
             if (Settings.PSISettings.IconAlignment == 1)
             {
-                _psiPositionInt = 1;
+                field = 1;
             }
 
             if (Settings.PSISettings.IconAlignment == 2)
             {
-                _psiPositionInt = 2;
+                field = 2;
             }
 
             if (Settings.PSISettings.IconAlignment == 3)
             {
-                _psiPositionInt = 3;
+                field = 3;
             }
 
-            return _psiPositionInt;
+            return field;
         }
 
         set
         {
-            if (value == _psiPositionInt)
+            if (value == field)
             {
                 return;
             }
@@ -341,15 +335,15 @@ public class ColonistBarKfSettings : Window
                     break;
             }
 
-            _psiPositionInt = value;
+            field = value;
         }
     }
 
     private int PSIToolbarInt { get; set; }
 
-    public override void DoWindowContents(Rect rect)
+    public override void DoWindowContents(Rect inRect)
     {
-        var viewRect = new Rect(rect);
+        var viewRect = new Rect(inRect);
         viewRect.x += 15f;
         viewRect.width -= 30f;
         viewRect.height -= 15f;
@@ -401,7 +395,6 @@ public class ColonistBarKfSettings : Window
 
             case 1:
             {
-                // LabelHeadline("PSI.Settings.Title".Translate());
                 GUILayout.Space(Text.LineHeight);
 
                 var toolbarInt = Mathf.FloorToInt(viewRect.width / 150f);
@@ -530,7 +523,6 @@ public class ColonistBarKfSettings : Window
 
         GUILayout.Space(Text.LineHeight / 2);
 
-        // Label("PSI.Settings.VisibilityButton".Translate(), FontBold);
         colBarBool = GUILayout.Toggle(colBarBool, "CBKF.Settings.ColBarIconVisibility".Translate());
         psiBarBool = GUILayout.Toggle(psiBarBool, "CBKF.Settings.PSIIconVisibility".Translate());
         GUILayout.Space(Text.LineHeight / 2);
@@ -600,7 +592,6 @@ public class ColonistBarKfSettings : Window
 
         GUILayout.Space(Text.LineHeight / 2);
 
-        // Label("PSI.Settings.VisibilityButton".Translate(), FontBold);
         Settings.PSISettings.ShowTargetPoint = GUILayout.Toggle(
             Settings.PSISettings.ShowTargetPoint,
             "PSI.Settings.Visibility.TargetPoint".Translate());
@@ -676,41 +667,6 @@ public class ColonistBarKfSettings : Window
         }
 
         GUILayout.EndVertical();
-
-        // if (ColBarSettings.UseGender)
-        // {
-        // if (Button("CBKF.Settings.FemaleColor".Translate()))
-        // {
-        // while (Find.WindowStack.TryRemove(typeof(Dialog_ColorPicker)))
-        // {
-        // }
-        // Find.WindowStack.Add(new Dialog_ColorPicker(colourWrapper, delegate
-        // {
-        // ColBarSettings.FemaleColor = colourWrapper.Color;
-        // }, false, true)
-        // {
-        // initialPosition = new Vector2(windowRect.xMax + 10f, windowRect.yMin),
-        // });
-        // }
-        // if (Button("CBKF.Settings.MaleColor".Translate()))
-        // {
-        // while (Find.WindowStack.TryRemove(typeof(Dialog_ColorPicker)))
-        // {
-        // }
-        // Find.WindowStack.Add(new Dialog_ColorPicker(colourWrapper, delegate
-        // {
-        // ColBarSettings.MaleColor = colourWrapper.Color;
-        // }, false, true)
-        // {
-        // initialPosition = new Vector2(windowRect.xMax + 10f, windowRect.yMin),
-        // });
-        // }
-        // if (Button("CBKF.Settings.ResetColors".Translate()))
-        // {
-        // ColBarSettings.FemaleColor = new Color(1f, 0.64f, 0.8f, 1f);
-        // ColBarSettings.MaleColor = new Color(0.52f, 0.75f, 0.92f, 1f);
-        // }
-        // }
     }
 
     private void FillPageCaravanSettings()
@@ -753,10 +709,8 @@ public class ColonistBarKfSettings : Window
             Settings.BarSettings.MarginHorizontal = 520f;
         }
 
-        // listing.Gap(3f);
         GUILayout.EndVertical();
 
-        // listing.Gap(3f);
         GUILayout.BeginVertical(_fondBoxes);
         Settings.BarSettings.UseCustomRowCount = GUILayout.Toggle(
             Settings.BarSettings.UseCustomRowCount,
@@ -792,22 +746,6 @@ public class ColonistBarKfSettings : Window
         Settings.BarSettings.useFollowMessage = GUILayout.Toggle(
             Settings.BarSettings.useFollowMessage,
             "CBKF.Settings.useFollowMessage".Translate());
-        // #region DoubleClickTime
-        // ColBarSettings.UseCustomDoubleClickTime = GUILayout.Toggle(
-        // ColBarSettings.UseCustomDoubleClickTime,
-        // "CBKF.Settings.DoubleClickTime".Translate() + ": " + ColBarSettings.DoubleClickTime.ToString("N2")
-        // + " s");
-        // if (ColBarSettings.UseCustomDoubleClickTime)
-        // {
-        // // listing.Gap(3f);
-        // GUILayout.Space(Text.LineHeight / 2);
-        // ColBarSettings.DoubleClickTime = GUILayout.HorizontalSlider(ColBarSettings.DoubleClickTime, 0.1f, 1.5f);
-        // }
-        // else
-        // {
-        // ColBarSettings.DoubleClickTime = 0.5f;
-        // }
-        // #endregion
         GUILayout.BeginVertical(_fondBoxes);
         Settings.BarSettings.UseNewMood = GUILayout.Toggle(
             Settings.BarSettings.UseNewMood,
@@ -1093,7 +1031,6 @@ public class ColonistBarKfSettings : Window
             ref Settings.PSISettings.ShowPacific,
             ref num);
 
-        // DrawCheckboxArea("PSI.Settings.Visibility.Marriage".Translate(), PSIMaterials[Icons.Marriage], ref ColBarSettings.ShowMarriage, ref PSISettings.ShowMarriage, ref num);
         GUILayout.EndHorizontal();
 
         GUILayout.Space(Text.LineHeight / 2);
@@ -1120,22 +1057,8 @@ public class ColonistBarKfSettings : Window
             GUILayout.HorizontalSlider(Settings.PSISettings.IconOpacityCritical, 0.1f, 1f);
         GUILayout.EndVertical();
 
-        // if (listing.DoTextButton("PSI.Settings.ResetColors".Translate()))
-        // {
-        // colorRedAlert = baseSettings.ColorRedAlert;
-        // Scribe_Values.LookValue(ref colorRedAlert, "colorRedAlert");
-        // colorInput.Value = colorRedAlert;
-        // PSI.SaveSettings();
-        // }
-        // Rect row = new Rect(0f, listing.CurHeight, listing.ColumnWidth(), 24f);
-        // DrawMCMRegion(row);
-        // PSI.Settings.ColorRedAlert = colorInput.Value;
-        // listing.DoGap();
-        // listing.DoGap();
-        GUILayout.EndScrollView();
 
-        // if (listing.DoTextButton("PSI.Settings.ReturnButton".Translate()))
-        // Page = "main";
+        GUILayout.EndScrollView();
     }
 
     private void FillPSIPageSensitivity()
@@ -1162,7 +1085,7 @@ public class ColonistBarKfSettings : Window
                             Settings.PSISettings.LimitFoodLess
                                 = 0.2f;
 
-                            // PSISettings.LimitMoodLess = 0.2f;
+
                             Settings.PSISettings.LimitRestLess
                                 = 0.2f;
                             Settings.PSISettings
@@ -1194,7 +1117,7 @@ public class ColonistBarKfSettings : Window
                             Settings.PSISettings.LimitFoodLess
                                 = 0.25f;
 
-                            // PSISettings.LimitMoodLess = 0.25f;
+
                             Settings.PSISettings.LimitRestLess
                                 = 0.25f;
                             Settings.PSISettings
@@ -1226,7 +1149,7 @@ public class ColonistBarKfSettings : Window
                             Settings.PSISettings.LimitFoodLess
                                 = 0.3f;
 
-                            // PSISettings.LimitMoodLess = 0.3f;
+
                             Settings.PSISettings.LimitRestLess
                                 = 0.3f;
                             Settings.PSISettings
@@ -1289,10 +1212,6 @@ public class ColonistBarKfSettings : Window
         GUILayout.EndVertical();
 
         GUILayout.EndScrollView();
-
-        // if (!listing.DoTextButton("PSI.Settings.ReturnButton".Translate()))
-        // return;
-        // Page = "main";
     }
 
     private void FillPSIPageSizeArrangement()
@@ -1392,10 +1311,6 @@ public class ColonistBarKfSettings : Window
             Settings.PSISettings.IconOffsetY =
                 GUILayout.HorizontalSlider(Settings.PSISettings.IconOffsetY, -2f, 2f);
             GUILayout.EndVertical();
-
-            // if (!listing.DoTextButton("PSI.Settings.ReturnButton".Translate()))
-            // return;
-            // Page = "main";
         }
 
         GUILayout.EndVertical();
@@ -1418,12 +1333,12 @@ public class ColonistBarKfSettings : Window
         GUILayout.Space(Text.LineHeight / 2);
     }
 
-    private void ResetBarSettings()
+    private static void ResetBarSettings()
     {
         Settings.BarSettings = new SettingsColonistBar();
     }
 
-    private void ResetPSISettings()
+    private static void ResetPSISettings()
     {
         Settings.PSISettings = new SettingsPSI();
     }

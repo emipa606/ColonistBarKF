@@ -41,7 +41,6 @@ public static class ColonistBar_KF
 
     public static int PSIRowsOnBar => 2;
 
-    // public static readonly Vector2 PawnTextureSize = new Vector2(BaseSize.x - 2f, 75f);
     public static float Scale => BarHelperKF.CachedScale;
 
     public static bool Visible => UI.screenWidth >= 800 && UI.screenHeight >= 500;
@@ -136,7 +135,7 @@ public static class ColonistBar_KF
 
                 if (lastGroup != entry.group && showGroupFrames)
                 {
-                    Drawer.DrawGroupFrame(entry.group);
+                    ColonistBarColonistDrawer_KF.DrawGroupFrame(entry.group);
                 }
 
                 if (entry.pawn != null)
@@ -146,7 +145,7 @@ public static class ColonistBar_KF
                 }
                 else
                 {
-                    Drawer.DrawEmptyFrame(rect, entry.map, entry.group);
+                    ColonistBarColonistDrawer_KF.DrawEmptyFrame(rect, entry.map, entry.group);
                 }
 
                 lastGroup = entry.group;
@@ -163,7 +162,7 @@ public static class ColonistBar_KF
                         continue;
                     }
 
-                    Drawer.HandleGroupFrameClicks(entry2Group);
+                    ColonistBarColonistDrawer_KF.HandleGroupFrameClicks(entry2Group);
                     num = entry2Group;
                 }
             }
@@ -212,21 +211,15 @@ public static class ColonistBar_KF
 
         var b = true;
 
-        if (WorldRendererUtility.WorldRendered)
+        if (WorldRendererUtility.WorldRendered && BarHelperKF.TmpColonistsWithMap.Any(x => x.Second == null))
         {
-            if (BarHelperKF.TmpColonistsWithMap.Any(x => x.Second == null))
-            {
-                BarHelperKF.TmpColonistsWithMap.RemoveAll(x => x.Second != null);
-                b = false;
-            }
+            BarHelperKF.TmpColonistsWithMap.RemoveAll(x => x.Second != null);
+            b = false;
         }
 
-        if (b)
+        if (b && BarHelperKF.TmpColonistsWithMap.Any(x => x.Second == Find.CurrentMap))
         {
-            if (BarHelperKF.TmpColonistsWithMap.Any(x => x.Second == Find.CurrentMap))
-            {
-                BarHelperKF.TmpColonistsWithMap.RemoveAll(x => x.Second != Find.CurrentMap);
-            }
+            BarHelperKF.TmpColonistsWithMap.RemoveAll(x => x.Second != Find.CurrentMap);
         }
 
         BarHelperKF.TmpColonists.Clear();

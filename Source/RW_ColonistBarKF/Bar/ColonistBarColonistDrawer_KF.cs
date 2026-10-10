@@ -19,8 +19,6 @@ public class ColonistBarColonistDrawer_KF
 {
     [NotNull] private static readonly Vector2[] bracketLocs = new Vector2[4];
 
-    private static Vector3 pawnTextureCameraOffset;
-
     [NotNull] private readonly Dictionary<string, string> pawnLabelsCache = new();
 
     private static Vector3 PawnTextureCameraOffset
@@ -32,8 +30,8 @@ public class ColonistBarColonistDrawer_KF
                 Settings.BarSettings.PawnTextureCameraHorizontalOffset / pawnTextureCameraOffsetNew;
             var posz =
                 Settings.BarSettings.PawnTextureCameraVerticalOffset / pawnTextureCameraOffsetNew;
-            pawnTextureCameraOffset = new Vector3(posx, 0f, posz);
-            return pawnTextureCameraOffset;
+            field = new Vector3(posx, 0f, posz);
+            return field;
         }
     }
 
@@ -49,8 +47,6 @@ public class ColonistBarColonistDrawer_KF
         var psiComp = colonist.GetComp<CompPSI>();
         var pawnRect = new Rect(outerRect.x, outerRect.y, ColonistBar_KF.PawnSize.x, ColonistBar_KF.PawnSize.y);
 
-        // if (pawnStats.IconCount == 0)
-        // outerRect.width
         var alpha = ColonistBar_KF.GetEntryRectAlpha(outerRect);
         ApplyEntryInAnotherMapAlphaFactor(pawnMap, outerRect, ref alpha);
         if (reordering)
@@ -65,8 +61,6 @@ public class ColonistBarColonistDrawer_KF
         var color = new Color(1f, 1f, 1f, alpha);
         GUI.color = color;
 
-        // testing
-        // Widgets.DrawBox(outerRect);
         if (psiComp != null)
         {
             BuildRects(
@@ -76,7 +70,6 @@ public class ColonistBarColonistDrawer_KF
                 out var moodBorderRect,
                 out var psiRect);
 
-            // Widgets.DrawBoxSolid(outerRect, new Color(0.5f, 1f, 0.5f, 0.5f));
             var tex2 = Textures.BgTexVanilla;
             if (Settings.BarSettings.UseGender)
             {
@@ -104,7 +97,6 @@ public class ColonistBarColonistDrawer_KF
                 {
                     if (psiComp.Mood != null && psiComp.Mb != null)
                     {
-                        // string tooltip = colonist.needs.mood.GetTipString();
                         DrawNewMoodRect(moodBorderRect, psiComp.Mood, psiComp.Mb);
                     }
                 }
@@ -143,7 +135,6 @@ public class ColonistBarColonistDrawer_KF
 
         GUI.color = color;
 
-        // Rect rect2 = outerRect.ContractedBy(-2f * ColonistBar_KF.Scale);
         var rect2 = outerRect.ContractedBy(-2f);
 
         if (colonistAlive && !WorldRendererUtility.WorldRendered)
@@ -152,12 +143,9 @@ public class ColonistBarColonistDrawer_KF
             {
                 var col = Textures.ColBlueishGreen;
 
-                if (FollowMe.FollowedThing is Pawn follow)
+                if (FollowMe.FollowedThing is Pawn follow && follow == colonist)
                 {
-                    if (follow == colonist)
-                    {
-                        col = Textures.ColSkyBlue;
-                    }
+                    col = Textures.ColSkyBlue;
                 }
 
                 col.a = color.a;
@@ -202,30 +190,23 @@ public class ColonistBarColonistDrawer_KF
             GUI.DrawTexture(pawnRect, Textures.DeadColonistTex);
         }
 
-        // float num = 4f * Scale;
         var pos = new Vector2(pawnRect.center.x, pawnRect.yMax + (1f * ColonistBar_KF.Scale));
         GenMapUI.DrawPawnLabel(colonist, pos, alpha, pawnRect.width, pawnLabelsCache);
 
         GUI.color = Color.white;
     }
 
-    public void DrawEmptyFrame(Rect outerRect, [CanBeNull] Map pawnMap, int groupCount)
+    public static void DrawEmptyFrame(Rect outerRect, [CanBeNull] Map pawnMap, int groupCount)
     {
         var pawnRect = new Rect(outerRect.x, outerRect.y, ColonistBar_KF.PawnSize.x, ColonistBar_KF.PawnSize.y);
         pawnRect.x += (outerRect.width - pawnRect.width) / 2;
 
-        // if (pawnStats.IconCount == 0)
-        // outerRect.width
         var entryRectAlpha = ColonistBar_KF.GetEntryRectAlpha(outerRect);
         ApplyEntryInAnotherMapAlphaFactor(pawnMap, outerRect, ref entryRectAlpha);
 
         var color = new Color(1f, 1f, 1f, entryRectAlpha);
         GUI.color = color;
 
-        // testing
-        // Widgets.DrawBox(outerRect);
-
-        // Widgets.DrawBoxSolid(outerRect, new Color(0.5f, 1f, 0.5f, 0.5f));
         GUI.DrawTexture(pawnRect, Textures.BgTexGrey);
         GUI.color = color;
 
@@ -235,15 +216,13 @@ public class ColonistBarColonistDrawer_KF
         GUI.color = Color.white;
     }
 
-    public void DrawGroupFrame(int group)
+    public static void DrawGroupFrame(int group)
     {
         var position = GroupFrameRect(group);
         var entries = ColonistBar_KF.BarHelperKF.Entries;
         var map = entries.Find(x => x.group == group).map;
         float num;
         var color = new Color(0.5f, 0.5f, 0.5f, 0.4f);
-
-        //  Color = new Color(0.23f, 0.23f, 0.23f, 0.4f);
 
         // Caravan on world map
         if (map == null)
@@ -299,16 +278,13 @@ public class ColonistBarColonistDrawer_KF
                 // Left Mouse Button
                 case 0:
                 {
-                    if (Event.current.clickCount == 1)
+                    if (Event.current.clickCount == 1 && colonist == null)
                     {
                         // Single click on "more colonists"
-                        if (colonist == null)
-                        {
-                            // use event so it doesn't bubble through
-                            Event.current.Use();
-                            ColonistBar_KF.BarHelperKF.DisplayGroupForBar = reorderableGroup;
-                            HarmonyPatches.MarkColonistsDirty_Postfix();
-                        }
+                        // use event so it doesn't bubble through
+                        Event.current.Use();
+                        ColonistBar_KF.BarHelperKF.DisplayGroupForBar = reorderableGroup;
+                        HarmonyPatches.MarkColonistsDirty_Postfix();
                     }
 
                     if (Event.current.clickCount == 2)
@@ -317,10 +293,7 @@ public class ColonistBarColonistDrawer_KF
                         // use event so it doesn't bubble through
                         Event.current.Use();
                         var b = false;
-                        if (colonist == null)
-                        {
-                        }
-                        else
+                        if (colonist != null)
                         {
                             if (FollowMe.CurrentlyFollowing)
                             {
@@ -344,14 +317,8 @@ public class ColonistBarColonistDrawer_KF
                                 CameraJumper.TryJump(colonist);
                             }
                         }
-
-                        // clickedColonist = null;
                     }
 
-                    // if (Event.current.clickCount == 1)
-                    // {
-                    // clickedColonist = colonist;
-                    // }
                     break;
                 }
 
@@ -391,8 +358,6 @@ public class ColonistBarColonistDrawer_KF
                         foreach (var choice in FloatMenuMakerMap.GetOptions([SelPawn], colonist.TrueCenter(), out _))
                         {
                             choicesList.Add(choice);
-
-                            // floatOptionList.Add(choice);
                         }
                     }
 
@@ -412,17 +377,6 @@ public class ColonistBarColonistDrawer_KF
                             || FollowMe.CurrentlyFollowing && FollowMe.FollowedThing != colonist)
                         {
                             fluffyStart.Add(fluffyFollowAction);
-
-                            // foreach (var pawn in colonist.Map.mapPawns.FreeColonistsSpawned.OrderBy(pawn => pawn.LabelShort))
-                            // {
-                            // if (pawn != colonist)
-                            // {
-                            // FloatMenuOption fluffyFollowAlsoAction = new FloatMenuOption(
-                            // "FollowMe.StartFollow".Translate() + " - " + pawn.LabelShort,
-                            // delegate { FollowMe.TryStartFollow(pawn); });
-                            // fluffyStart.Add(fluffyFollowAlsoAction);
-                            // }
-                            // }
                         }
 
                         if (FollowMe.CurrentlyFollowing)
@@ -440,7 +394,6 @@ public class ColonistBarColonistDrawer_KF
                     GetSortList(out var sortList);
                     sortList.Reverse();
 
-                    // this.GetSortExtraList(out List<FloatMenuOption> extraSortList);
                     var labeledSortingActions =
                         new Dictionary<string, List<FloatMenuOption>>();
 
@@ -466,7 +419,6 @@ public class ColonistBarColonistDrawer_KF
                     labeledSortingActions.Add("CBKF.Settings.OrderingOptions".Translate() + Tools.NestedString,
                         sortList);
 
-                    // labeledSortingActions.Add("CBKF.Settings.AllStatsSortingOptions".Translate(), extraSortList);
 
                     var options = new FloatMenuOption(
                         "CBKF.Settings.SettingsColonistBar".Translate(),
@@ -478,23 +430,6 @@ public class ColonistBarColonistDrawer_KF
                     var floatOptionList = new List<FloatMenuOption> { options };
                     labeledSortingActions.Add("CBKF.Settings.SettingsColonistBar".Translate(), floatOptionList);
 
-                    //  FloatMenuOption item = new FloatMenuOption("Add colonist",
-                    //                                             delegate
-                    //                                             {
-                    //                                                 ColonistBar_KF
-                    //                                                .BarHelperKF
-                    //                                                .Entries
-                    //                                                .Add(new EntryKF(colonist,
-                    //                                                             colonist?.Map,
-                    //                                                             99,
-                    //                                                             99));
-                    //                                             });
-                    //
-                    //  labeledSortingActions.Add("New group", new List<FloatMenuOption>(new List<FloatMenuOption>()
-                    //                                                                   {
-                    //                                                                   item
-                    //                                                                   }));
-                    //
                     var items = labeledSortingActions.Keys.Select(label =>
                     {
                         var fmo =
@@ -538,7 +473,7 @@ public class ColonistBarColonistDrawer_KF
     }
 
     // RimWorld.ColonistBarColonistDrawer
-    public void HandleGroupFrameClicks(int group)
+    public static void HandleGroupFrameClicks(int group)
     {
         var rect = GroupFrameRect(group);
 
@@ -588,19 +523,6 @@ public class ColonistBarColonistDrawer_KF
         }
 
         // RMB vanilla - not wanted
-
-        // if (Event.current.button == 1 && Widgets.ButtonInvisible(rect, false))
-        // {
-        // ColonistBar.Entry entry2 = ColonistBar_KF.BarHelperKF.Entries.Find((ColonistBar.Entry x) => x.group == group);
-        // if (entry2.map != null)
-        // {
-        // CameraJumper.TryJumpAndSelect(CameraJumper.GetWorldTargetOfMap(entry2.map));
-        // }
-        // else if (entry2.pawn != null)
-        // {
-        // CameraJumper.TryJumpAndSelect(entry2.pawn);
-        // }
-        // }
     }
 
     public void Notify_RecachedEntries()
@@ -643,13 +565,10 @@ public class ColonistBarColonistDrawer_KF
             heightFullPSIFloat = ColonistBar_KF.HeightPSIVertical * ColonistBar_KF.Scale;
         }
 
-        if (Settings.BarSettings.UsePSI)
+        if (Settings.BarSettings.UsePSI && thisColCount < ColonistBar_KF.PSIRowsOnBar)
         {
             // If lesser rows, move the rect
-            if (thisColCount < ColonistBar_KF.PSIRowsOnBar)
-            {
-                CalculateSizePSI(thisColCount, modifier, psiHorizontal, ref widthPSIFloat, ref heightPSIFloat);
-            }
+            CalculateSizePSI(thisColCount, modifier, psiHorizontal, ref widthPSIFloat, ref heightPSIFloat);
         }
 
         if (Settings.BarSettings.UseExternalMoodBar)
@@ -666,7 +585,6 @@ public class ColonistBarColonistDrawer_KF
 
         psiRect = new Rect(outerRect.x, outerRect.y, widthPSIFloat, heightPSIFloat);
 
-        // Widgets.DrawBoxSolid(psiRect, new Color(0.5f, 0.5f, 0.5f, 0.5f));
         switch (Settings.BarSettings.ColBarPSIIconPos)
         {
             case Position.Alignment.Left:
@@ -872,11 +790,6 @@ public class ColonistBarColonistDrawer_KF
                 new Rect(moodRect.x, moodRect.yMax - (moodRect.height * threshold), moodRect.width, 1),
                 Textures.MoodBreakTex);
         }
-
-        /*if (currentMood <= threshold)
-        {
-            GUI.DrawTexture(new Rect(moodRect.xMax-4, moodRect.yMax - moodRect.height * threshold, 8, 2), MoodBreakCrossedTex);
-        }*/
     }
 
     private static void DrawNewMoodRect(Rect moodBorderRect, [NotNull] Need mood, [NotNull] MentalBreaker mb)
@@ -938,7 +851,6 @@ public class ColonistBarColonistDrawer_KF
         }
         else
         {
-            // moodPercent = mb.BreakThresholdExtreme > 0.01f ? Mathf.InverseLerp(0f, mb.BreakThresholdExtreme, curMood) : 1f;
             moodPercent = 1f;
             moodCol = Textures.ColVermillion;
         }
@@ -970,11 +882,9 @@ public class ColonistBarColonistDrawer_KF
 
         GUI.DrawTexture(rect1, Textures.MoodTargetTex);
         GUI.DrawTexture(rect2, Textures.MoodTargetTex);
-
-        // TooltipHandler.TipRegion(moodRect, tooltip);
     }
 
-    private void ApplyEntryInAnotherMapAlphaFactor([CanBeNull] Map map, Rect rect, ref float alpha)
+    private static void ApplyEntryInAnotherMapAlphaFactor([CanBeNull] Map map, Rect rect, ref float alpha)
     {
         if (map == null)
         {
@@ -989,7 +899,7 @@ public class ColonistBarColonistDrawer_KF
         }
     }
 
-    private void DrawCaravanSelectionOverlayOnGUI([NotNull] Caravan caravan, Rect rect)
+    private static void DrawCaravanSelectionOverlayOnGUI([NotNull] Caravan caravan, Rect rect)
     {
         var num = 0.4f * ColonistBar_KF.Scale;
         var x = SelectionDrawerUtility.SelectedTexGUI.width * num;
@@ -1006,7 +916,7 @@ public class ColonistBarColonistDrawer_KF
         DrawSelectionOverlayOnGUI(bracketLocs, num);
     }
 
-    private void DrawIcon([NotNull] Texture2D icon, ref Vector2 pos, [NotNull] string tooltip)
+    private static void DrawIcon([NotNull] Texture2D icon, ref Vector2 pos, [NotNull] string tooltip)
     {
         var num = Settings.BarSettings.BaseIconSize * 0.4f * ColonistBar_KF.Scale;
         var rect = new Rect(pos.x, pos.y, num, num);
@@ -1015,7 +925,7 @@ public class ColonistBarColonistDrawer_KF
         pos.x += num;
     }
 
-    private void DrawIcons(Rect rect, [NotNull] Pawn colonist)
+    private static void DrawIcons(Rect rect, [NotNull] Pawn colonist)
     {
         if (colonist.Dead)
         {
@@ -1027,27 +937,19 @@ public class ColonistBarColonistDrawer_KF
         if (colonist.CurJob != null)
         {
             var def = colonist.CurJob.def;
-            if (def == JobDefOf.AttackMelee || def == JobDefOf.AttackStatic)
+            if (def == JobDefOf.AttackMelee || def == JobDefOf.AttackStatic || def == JobDefOf.Wait_Combat &&
+                colonist.stances.curStance is Stance_Busy { focusTarg.IsValid: true })
             {
                 attacking = true;
-            }
-            else if (def == JobDefOf.Wait_Combat)
-            {
-                if (colonist.stances.curStance is Stance_Busy { focusTarg.IsValid: true })
-                {
-                    attacking = true;
-                }
             }
         }
 
         if (colonist.InAggroMentalState)
         {
-            // DrawIcon(PSI.PSI.PSIMaterials[Icons.Aggressive].mainTexture as Texture2D, ref vector, colonist.MentalStateDef.LabelCap);
             DrawIcon(Textures.IconMentalStateAggro, ref vector, colonist.MentalStateDef.LabelCap);
         }
         else if (colonist.InMentalState)
         {
-            // DrawIcon(PSI.PSI.PSIMaterials[Icons.Dazed].mainTexture as Texture2D, ref vector, colonist.MentalStateDef.LabelCap);
             DrawIcon(
                 Textures.IconMentalStateNonAggro,
                 ref vector,
@@ -1055,17 +957,14 @@ public class ColonistBarColonistDrawer_KF
         }
         else if (colonist.InBed() && colonist.CurrentBed().Medical)
         {
-            // DrawIcon(PSI.PSI.PSIMaterials[Icons.Health].mainTexture as Texture2D, ref vector, "ActivityIconMedicalRest".Translate());
             DrawIcon(Textures.IconMedicalRest, ref vector, "ActivityIconMedicalRest".Translate());
         }
         else if (colonist.CurJob != null && colonist.jobs.curDriver.asleep)
         {
-            // DrawIcon(PSI.PSI.PSIMaterials[Icons.Tired].mainTexture as Texture2D, ref vector, "ActivityIconSleeping".Translate());
             DrawIcon(Textures.IconSleeping, ref vector, "ActivityIconSleeping".Translate());
         }
         else if (colonist.CurJob != null && colonist.CurJob.def == JobDefOf.FleeAndCower)
         {
-            // DrawIcon(PSI.PSI.PSIMaterials[Icons.Leave].mainTexture as Texture2D, ref vector, "ActivityIconFleeing".Translate());
             DrawIcon(Textures.IconFleeing, ref vector, "ActivityIconFleeing".Translate());
         }
         else if (attacking)
@@ -1074,7 +973,6 @@ public class ColonistBarColonistDrawer_KF
         }
         else if (colonist.mindState.IsIdle && GenDate.DaysPassed >= 0.1)
         {
-            // DrawIcon(PSI.PSI.PSIMaterials[Icons.Idle].mainTexture as Texture2D, ref vector, "ActivityIconIdle".Translate());
             DrawIcon(Textures.IconIdle, ref vector, "ActivityIconIdle".Translate());
         }
 
@@ -1084,7 +982,7 @@ public class ColonistBarColonistDrawer_KF
         }
     }
 
-    private void DrawSelectionOverlayOnGUI([NotNull] Pawn colonist, Rect rect)
+    private static void DrawSelectionOverlayOnGUI([NotNull] Pawn colonist, Rect rect)
     {
         Thing obj = colonist;
         if (colonist.Dead)
@@ -1108,7 +1006,7 @@ public class ColonistBarColonistDrawer_KF
         DrawSelectionOverlayOnGUI(bracketLocs, num);
     }
 
-    private void DrawSelectionOverlayOnGUI([NotNull] Vector2[] vector2s, float selectedTexScale)
+    private static void DrawSelectionOverlayOnGUI([NotNull] Vector2[] vector2s, float selectedTexScale)
     {
         var num = 90;
         for (var i = 0; i < 4; i++)
@@ -1122,7 +1020,7 @@ public class ColonistBarColonistDrawer_KF
         }
     }
 
-    private void DrawWeaponIcon(Rect rect, float entryRectAlpha, [NotNull] Pawn colonist)
+    private static void DrawWeaponIcon(Rect rect, float entryRectAlpha, [NotNull] Pawn colonist)
     {
         var color = new Color(1f, 1f, 1f, entryRectAlpha);
         GUI.color = color;
@@ -1172,16 +1070,10 @@ public class ColonistBarColonistDrawer_KF
 
         Widgets.DrawTextureRotated(rect3, Textures.ResolvedIcon, 0);
 
-        // Not visible, deactivated
-        // if (Mouse.IsOver(rect2))
-        // {
-        // GUI.color = HighlightColor;
-        // GUI.DrawTexture(rect2, TexUI.HighlightTex);
-        // }
         TooltipHandler.TipRegion(rect2, thing.def.LabelCap);
     }
 
-    private void DrawFactionIcon(Rect rect, [NotNull] Pawn colonist)
+    private static void DrawFactionIcon(Rect rect, [NotNull] Pawn colonist)
     {
         Faction faction = null;
         if (colonist.HasExtraMiniFaction())
@@ -1221,7 +1113,7 @@ public class ColonistBarColonistDrawer_KF
         return new Rect(x + 1f, y - (size.y - ColonistBar_KF.PawnSize.y) - 1f, size.x, size.y).ContractedBy(1f);
     }
 
-    private void GetSortList([NotNull] out List<FloatMenuOption> sortList)
+    private static void GetSortList([NotNull] out List<FloatMenuOption> sortList)
     {
         sortList = [];
         var prefixActive = "• ";
@@ -1292,14 +1184,11 @@ public class ColonistBarColonistDrawer_KF
                 Settings.BarSettings.SortBy =
                     SettingsColonistBar.SortByWhat.mood;
                 HarmonyPatches.MarkColonistsDirty_Postfix();
-
-                // CheckRecacheEntries();
             });
 
         labelMenu = Settings.BarSettings.SortBy == SettingsColonistBar.SortByWhat.health ? prefixActive : "";
         labelMenu += "TabHealth".Translate();
         var sortByHealth = new FloatMenuOption(
-            // "CBKF.Settings.Health".Translate(),
             labelMenu,
             delegate
             {
@@ -1438,10 +1327,6 @@ public class ColonistBarColonistDrawer_KF
         sortList.Add(sortbySexAge);
         sortList.Add(sortbyAge);
         sortList.Add(sortByHealth);
-
-        //    if (Find.WorldPawns.AllPawnsAlive.Any(x => x.IsColonist && x.health.hediffSet.BleedRateTotal > 0.01f))
-        // {
-        //}
         sortList.Add(sortByBleeding);
         sortList.Add(sortByMedic);
         sortList.Add(sortByMedic2);
@@ -1455,7 +1340,7 @@ public class ColonistBarColonistDrawer_KF
     }
 
     // RimWorld.ColonistBarColonistDrawer
-    private Rect GroupFrameRect(int group)
+    private static Rect GroupFrameRect(int group)
     {
         var posX = 99999f;
         var posY = 21f;

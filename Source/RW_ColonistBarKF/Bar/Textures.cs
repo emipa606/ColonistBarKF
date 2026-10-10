@@ -26,7 +26,6 @@ internal static class Textures
 
     public static readonly Color ColOrange = new Color32(177, 123, 0, 255);
 
-    // public static readonly Color32 ColVermillion = new Color32(179, 55, 0, 255);
     public static readonly Color ColOrangeBg = new Color32(177, 123, 0, 60);
 
     public static readonly Color ColorNeutralSoft = new(0.6f, 0.6f, 0.6f, 0.3f);
@@ -41,7 +40,7 @@ internal static class Textures
 
     public static readonly Color ColYellow = new Color32(176, 179, 0, 255);
 
-    // Color blind palette
+    // Color-blind palette
     public static readonly Color ColYellowBg = new Color32(176, 179, 0, 60);
 
     [NotNull] public static readonly Texture2D DarkGrayFond =
@@ -103,17 +102,6 @@ internal static class Textures
     [NotNull] public static readonly Texture2D RedHover =
         SolidColorMaterials.NewSolidColorTexture(new Color(0.7f, 0, 0, 0.12f));
 
-    // public static readonly Texture2D MoodNeutralTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.2f, 0.8f, 0.85f, 0.5f));
-    // public static readonly Texture2D VanillaMoodBGTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.4f, 0.47f, 0.53f, 0.44f));
-    // public static readonly Texture2D MoodNeutralBGTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.2f, 0.2f, 0.2f, 0.8f));
-    // public static readonly Texture2D MoodMinorCrossedTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.65f, 0.65f, 0.2f, 0.5f));
-    // public static readonly Texture2D MoodMinorCrossedBGTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.35f, 0.35f, 0.1f, 0.44f));
-    // public static readonly Texture2D MoodMajorCrossedTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.95f, 0.65f, 0.05f,  0.5f));
-    // public static readonly Texture2D MoodMajorCrossedBGTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.45f, 0.35f, 0.05f, 0.44f));
-    // public static readonly Texture2D MoodExtremeCrossedTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.9f, 0.1f, 0.00f, 0.5f));
-    // public static readonly Texture2D MoodExtremeCrossedBGTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.6f, 0.15f, 0.00f, 0.44f));
-    // public static readonly Texture2D MoodTargetTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.7f, 0.9f, 0.95f, 0.7f));
-    // public static readonly Texture2D MoodBreakTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.1f, 0.2f, 0.22f, 0.8f));
     [NotNull] public static readonly Texture2D SelectedTex =
         ContentFinder<Texture2D>.Get("UI/Overlays/SelectionBracketGUI");
 
@@ -122,22 +110,14 @@ internal static class Textures
 
     public static Color Color05AndLess = new(0.8f, 0.75f, 0.59f);
 
-    // public static Color ColorMoodBoost = new Color(0f, 0.8f, 0f);
     public static Color ColorNeutralStatus = new(0.8f, 0.8f, 0.8f);
 
-    // public static Color Color25To21 = new Color(0.95f, 0f, 0f);
     public static Color ColorNeutralStatusOpaque = new(0.8f, 0.8f, 0.8f, 0.8f);
 
     [NotNull] public static Material HairMat;
-
-    // public static Color ColorRedAlert = new Color(0.95f, 0, 0);
-    // public static Color ColorOrangeAlert = Color20To16;
-    // public static Color ColorYellowAlert = Color15To11;
     [NotNull] public static Texture2D ResolvedIcon;
 
     [NotNull] public static Material SkinMat;
 
     [NotNull] public static Material TargetMat;
-
-    // public static Color ColorHealthBarGreen = new Color(0f, 0.8f, 0f);
 }
