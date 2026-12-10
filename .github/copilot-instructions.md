@@ -1,42 +1,51 @@
 # GitHub Copilot Instructions for Colonist Bar KF (Continued)
 
 ## Mod Overview and Purpose
-
-The "Colonist Bar KF (Continued)" mod is an updated version of Killface's original Colonist Bar mod for the game RimWorld 1.0. It provides additional customization options for the vanilla colonist bar, offering improved sorting, scaling, and interaction capabilities. Despite development being ceased, this mod remains a functional and valuable enhancement for players seeking more control and information at a quick glance.
+Colonist Bar KF (Continued) is an update to the Killfaces mod for RimWorld. The mod provides additional options and functionality for the Colonist Bar, allowing for custom sorting and scaling. It includes features such as 'FollowMe™' functionality via Middle Mouse Button click, and icon stats based on 'Pawn State Icons™' by Dan Sadler. The mod is available in multiple languages, including Chinese, English, French, German, Russian, and Spanish.
 
 ## Key Features and Systems
-
-- **Custom Sorting and Scaling**: Provides players with the flexibility to sort colonists based on various attributes, such as melee skill. Custom scaling allows the player to adjust the bar for optimal visibility.
-- **Enhanced Interaction Options**: New options are available via a Right Mouse Button click on any colonist icon, streamlining user interactions.
-- **FollowMe™ Functionality**: Updated by alexschrod, this feature, originally by Fluffy, allows users to follow colonists more intuitively using the Middle Mouse Button.
-- **Mood Bar Explanation**: Detailed mood bar gradients provide insight into colonist mood stages from minor to major break risks.
-- **Localized Support**: The mod is translated into multiple languages including Chinese, French, German, Russian, and Spanish.
+- **Custom Sorting and Scaling:** Users can customize the sorting and scaling of colonist icons.
+- **Right Mouse Button Menu:** Access to new options and sorting through Right Mouse Button click on any colonist icon.
+- **FollowMe™ Functionality:** Middle Mouse Button click to follow a colonist.
+- **Icon Stats:** Includes stats based on 'Pawn State Icons™' by Dan Sadler.
+- **Multiple Languages:** Supports Chinese, English, French, German, Russian, and Spanish.
 
 ## Coding Patterns and Conventions
-
-- **Naming Conventions**: Follow consistent naming patterns for classes, methods, and members to maintain readability and adherence to C# conventions (e.g., `PascalCase` for classes and methods, `camelCase` for local variables).
-- **Structuring**: Keep related methods and properties organized within their class for clarity. For instance, methods related to colonist bar drawing should remain within the `ColonistBarDrawLocsFinder_KF` class.
-- **Avoiding Code Duplication**: Reuse code efficiently by creating utility methods where applicable.
+- **C# Files:** The mod is primarily written in C# and includes the following key files:
+  - `FloatMenuLabels.cs`: Contains the `FloatMenuLabels` class.
+  - `Textures.cs`: Contains the `Textures` class.
+  - `CompPSI.cs`: Contains the `CompPSI` class, including various member functions.
+  - `FloatMenuOptionNoClose.cs`: Contains the `FloatMenuOptionNoClose` class.
+  - `Tools.cs`: Contains the `Tools` class, including various member functions.
+  
+- **XML Files:** The mod includes XML configuration files for defining key bindings, located in the `TranslationTemplate` directory.
 
 ## XML Integration
-
-- **XML Configuration**: Use XML files to define configuration options, such as key bindings. Although there is only one XML (`keybinding.xml`) present, it is crucial to correctly map game keys to ensure smooth interaction.
-- **Localization**: Maintain XML files for translation support, enhancing accessibility for non-English speakers.
+The mod uses XML configuration files to define key bindings for the colonist bar options. The key bindings are defined in the `keybinding.xml` file located in the `TranslationTemplate\KeyBindingDef` directory.
 
 ## Harmony Patching
-
-- **Harmony Dependency**: The project uses `brrainz.harmony` for modifying existing game methods without directly altering base game files.
-- **Custom Patches**: Ensure patches target specific methods safely, using attributes such as `[HarmonyPatch]` and incorporating error checking to prevent unintended side effects.
+The mod uses the Harmony patching framework to integrate with the core RimWorld game mechanics. The Harmony dependency is specified in the mod's metadata, and Harmony patches are used to modify and extend the game's functionality.
 
 ## Suggestions for Copilot
+1. **Code Snippets for Custom Sorting and Scaling:**
+   - Provide code snippets for custom sorting and scaling logic, focusing on the `CompPSI` class.
+   
+2. **Harmony Patch Examples:**
+   - Provide examples of Harmony patches used in the mod to extend game functionality.
+   
+3. **XML Configuration Templates:**
+   - Provide templates for XML configuration files used for defining key bindings.
+   
+4. **FollowMe™ Functionality:**
+   - Provide code snippets for implementing 'FollowMe™' functionality, focusing on the `CompPSI` class and event handling.
+   
+5. **Localization Support:**
+   - Provide examples of how to add support for additional languages, including XML structure and translation strings.
+   
+6. **Error Reporting and Logging:**
+   - Provide guidance on error reporting and logging, including best practices and tools for debugging.
 
-1. **Auto-complete Code**: Assist with writing common modding patterns, suggesting improvements to existing sorting algorithms or scaling logic.
-2. **Error Handling**: Offer snippets for robust error checking, particularly useful for Harmony patches.
-3. **Code Refactoring**: Recommend refactoring techniques to improve code efficiency and maintainability, especially in classes with complex logic such as `CompPSI`.
-4. **Documentation**: Generate comments and documentation templates to ensure that all classes and methods are well-documented.
-5. **Localization Support**: Automatically generate placeholders for new translations when adding new features or options.
-
-By adhering to these guidelines, the mod's development process can be enhanced, ensuring maintainability and a seamless player experience.
+By following these guidelines, developers can contribute to the Colonist Bar KF (Continued) mod and enhance its functionality, while ensuring consistency with the existing codebase and conventions.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -46,6 +55,14 @@ By adhering to these guidelines, the mod's development process can be enhanced, 
 - In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
+
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
 
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.

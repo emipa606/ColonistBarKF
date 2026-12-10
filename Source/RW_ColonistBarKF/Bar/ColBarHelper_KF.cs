@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using RimWorld;
@@ -225,7 +226,8 @@ public class ColBarHelper_KF : IExposable
             case SettingsColonistBar.SortByWhat.sexage:
             {
                 orderedEnumerable = tmpColonists.OrderBy(x => x.gender.GetLabel() != null)
-                    .ThenBy(x => x.gender.GetLabel()).ThenBy(x => x.ageTracker?.AgeBiologicalYears).ToList();
+                    .ThenBy(x => x.gender.GetLabel(), StringComparer.Ordinal)
+                    .ThenBy(x => x.ageTracker?.AgeBiologicalYears).ToList();
                 tmpColonists = orderedEnumerable;
                 break;
             }

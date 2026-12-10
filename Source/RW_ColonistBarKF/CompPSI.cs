@@ -264,30 +264,31 @@ public class CompPSI : ThingComp
 
         var curDriver = Pawn.jobs.curDriver;
         var targetInfo = curJob.targetA;
-        if (curDriver is JobDriver_HaulToContainer || curDriver is JobDriver_HaulToCell
-                                                   || curDriver is JobDriver_FoodDeliver ||
-                                                   curDriver is JobDriver_FoodFeedPatient
-                                                   || curDriver is JobDriver_TakeToBed ||
-                                                   curDriver is JobDriver_TakeBeerOutOfFermentingBarrel)
+        switch (curDriver)
         {
-            targetInfo = curJob.targetB;
-        }
-
-        if (curDriver is JobDriver_DoBill jobDriverDoBill)
-        {
-            if (jobDriverDoBill.workLeft >= 0.0)
-            {
-                targetInfo = curJob.targetA;
-            }
-            else if (jobDriverDoBill.workLeft <= 0.01f)
-            {
+            case JobDriver_HaulToContainer:
+            case JobDriver_HaulToCell:
+            case JobDriver_FoodDeliver:
+            case JobDriver_FoodFeedPatient:
+            case JobDriver_TakeToBed:
+            case JobDriver_TakeBeerOutOfFermentingBarrel:
                 targetInfo = curJob.targetB;
-            }
-        }
+                break;
+            case JobDriver_DoBill jobDriverDoBill when jobDriverDoBill.workLeft >= 0.0:
+                targetInfo = curJob.targetA;
+                break;
+            case JobDriver_DoBill jobDriverDoBill:
+            {
+                if (jobDriverDoBill.workLeft <= 0.01f)
+                {
+                    targetInfo = curJob.targetB;
+                }
 
-        if (curDriver is JobDriver_Hunt && Pawn.carryTracker?.CarriedThing != null)
-        {
-            targetInfo = curJob.targetB;
+                break;
+            }
+            case JobDriver_Hunt when (Pawn.carryTracker?.CarriedThing != null):
+                targetInfo = curJob.targetB;
+                break;
         }
 
         if (curJob.def == JobDefOf.Wait)
@@ -1344,29 +1345,35 @@ public class CompPSI : ThingComp
             {
                 var offset = _prosthoMoodOffset.MoodOffsetColor();
 
-                if (_prostho == 1)
+                switch (_prostho)
                 {
-                    if (barSettings.ShowProsthophile)
+                    case 1:
                     {
-                        barIconList.Add(new IconEntryBar(Icon.Prosthophile, offset, _prosthoTooltip));
-                    }
+                        if (barSettings.ShowProsthophile)
+                        {
+                            barIconList.Add(new IconEntryBar(Icon.Prosthophile, offset, _prosthoTooltip));
+                        }
 
-                    if (psiSettings.ShowProsthophile)
-                    {
-                        psiIconList.Add(new IconEntryPSI(Icon.Prosthophile, offset, viewOpacity));
-                    }
-                }
+                        if (psiSettings.ShowProsthophile)
+                        {
+                            psiIconList.Add(new IconEntryPSI(Icon.Prosthophile, offset, viewOpacity));
+                        }
 
-                if (_prostho == -1)
-                {
-                    if (barSettings.ShowProsthophobe)
-                    {
-                        barIconList.Add(new IconEntryBar(Icon.Prosthophobe, offset, _prosthoTooltip));
+                        break;
                     }
-
-                    if (psiSettings.ShowProsthophobe)
+                    case -1:
                     {
-                        psiIconList.Add(new IconEntryPSI(Icon.Prosthophobe, offset, viewOpacity));
+                        if (barSettings.ShowProsthophobe)
+                        {
+                            barIconList.Add(new IconEntryBar(Icon.Prosthophobe, offset, _prosthoTooltip));
+                        }
+
+                        if (psiSettings.ShowProsthophobe)
+                        {
+                            psiIconList.Add(new IconEntryPSI(Icon.Prosthophobe, offset, viewOpacity));
+                        }
+
+                        break;
                     }
                 }
             }

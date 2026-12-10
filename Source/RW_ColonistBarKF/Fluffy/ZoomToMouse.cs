@@ -37,12 +37,12 @@ public class ZoomToMouse : GameComponent
 
     private static Vector3 CurrentMouseMapPosition => UI.MouseMapPosition();
 
-    private Vector3 CurrentRealPosition => (Vector3)_curPos.Invoke(Current.CameraDriver, null);
+    private Vector3 CurrentRealPosition => (Vector3)(_curPos.Invoke(Current.CameraDriver, null) ?? Vector3.zero);
 
     // reflection helpers
-    private float CurrentSize => (float)_curSizeFi.GetValue(Current.CameraDriver);
+    private float CurrentSize => (float)(_curSizeFi.GetValue(Current.CameraDriver) ?? 0f);
 
-    private float DesiredSize => (float)_desSizeFi.GetValue(Current.CameraDriver);
+    private float DesiredSize => (float)(_desSizeFi.GetValue(Current.CameraDriver) ?? 0f);
 
     private Vector3 MouseMapOffset => _lastMouseMapPosition - CurrentMouseMapPosition;
 

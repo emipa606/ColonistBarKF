@@ -172,24 +172,20 @@ public class ColonistBarKfSettings : Window
     {
         get
         {
-            if (Settings.BarSettings.ColBarPSIIconPos == Position.Alignment.Left)
+            switch (Settings.BarSettings.ColBarPSIIconPos)
             {
-                field = 0;
-            }
-
-            if (Settings.BarSettings.ColBarPSIIconPos == Position.Alignment.Right)
-            {
-                field = 1;
-            }
-
-            if (Settings.BarSettings.ColBarPSIIconPos == Position.Alignment.Top)
-            {
-                field = 2;
-            }
-
-            if (Settings.BarSettings.ColBarPSIIconPos == Position.Alignment.Bottom)
-            {
-                field = 3;
+                case Position.Alignment.Left:
+                    field = 0;
+                    break;
+                case Position.Alignment.Right:
+                    field = 1;
+                    break;
+                case Position.Alignment.Top:
+                    field = 2;
+                    break;
+                case Position.Alignment.Bottom:
+                    field = 3;
+                    break;
             }
 
             return field;
@@ -241,24 +237,20 @@ public class ColonistBarKfSettings : Window
     {
         get
         {
-            if (Settings.PSISettings.IconAlignment == 0)
+            switch (Settings.PSISettings.IconAlignment)
             {
-                field = 0;
-            }
-
-            if (Settings.PSISettings.IconAlignment == 1)
-            {
-                field = 1;
-            }
-
-            if (Settings.PSISettings.IconAlignment == 2)
-            {
-                field = 2;
-            }
-
-            if (Settings.PSISettings.IconAlignment == 3)
-            {
-                field = 3;
+                case 0:
+                    field = 0;
+                    break;
+                case 1:
+                    field = 1;
+                    break;
+                case 2:
+                    field = 2;
+                    break;
+                case 3:
+                    field = 3;
+                    break;
             }
 
             return field;
@@ -359,11 +351,7 @@ public class ColonistBarKfSettings : Window
 
         GUILayout.Space(Text.LineHeight / 2);
 
-        GUILayout.BeginHorizontal();
-        GUILayout.FlexibleSpace();
-        MainToolbarInt = GUILayout.Toolbar(MainToolbarInt, _mainToolbarStrings);
-        GUILayout.FlexibleSpace();
-        GUILayout.EndHorizontal();
+        MainToolbarInt = DrawSelectableToolbar(MainToolbarInt, _mainToolbarStrings, _mainToolbarStrings.Length);
 
         switch (MainToolbarInt)
         {
@@ -403,12 +391,8 @@ public class ColonistBarKfSettings : Window
                     toolbarInt += 1;
                 }
 
-                GUILayout.BeginHorizontal();
-                GUILayout.FlexibleSpace();
-                PSIToolbarInt = GUILayout.SelectionGrid(PSIToolbarInt, _psiToolbarStrings,
-                    toolbarInt > _psiToolbarStrings.Length ? _psiToolbarStrings.Length : toolbarInt);
-                GUILayout.FlexibleSpace();
-                GUILayout.EndHorizontal();
+                PSIToolbarInt = DrawSelectableToolbar(PSIToolbarInt, _psiToolbarStrings,
+                    Math.Min(toolbarInt, _psiToolbarStrings.Length));
 
                 GUILayout.Space(Text.LineHeight / 2);
 
@@ -474,6 +458,40 @@ public class ColonistBarKfSettings : Window
         Reinit(false, false);
     }
 
+    private static int DrawSelectableToolbar(int selected, string[] labels, int columns)
+    {
+        if (labels.Length == 0)
+        {
+            return selected;
+        }
+
+        columns = Math.Max(1, Math.Min(columns, labels.Length));
+        for (var rowStart = 0; rowStart < labels.Length; rowStart += columns)
+        {
+            GUILayout.BeginHorizontal();
+            GUILayout.FlexibleSpace();
+
+            var rowEnd = Math.Min(rowStart + columns, labels.Length);
+            for (var index = rowStart; index < rowEnd; index++)
+            {
+                if (DrawSettingToggle(selected == index, labels[index]))
+                {
+                    selected = index;
+                }
+            }
+
+            GUILayout.FlexibleSpace();
+            GUILayout.EndHorizontal();
+        }
+
+        return selected;
+    }
+
+    private static bool DrawSettingToggle(bool isOn, string label)
+    {
+        return GUILayout.Toggle(isOn, (isOn ? "[x] " : "[ ] ") + label);
+    }
+
     public override void PreClose()
     {
         Settings.SaveBarSettings();
@@ -523,8 +541,8 @@ public class ColonistBarKfSettings : Window
 
         GUILayout.Space(Text.LineHeight / 2);
 
-        colBarBool = GUILayout.Toggle(colBarBool, "CBKF.Settings.ColBarIconVisibility".Translate());
-        psiBarBool = GUILayout.Toggle(psiBarBool, "CBKF.Settings.PSIIconVisibility".Translate());
+        colBarBool = DrawSettingToggle(colBarBool, "CBKF.Settings.ColBarIconVisibility".Translate());
+        psiBarBool = DrawSettingToggle(psiBarBool, "CBKF.Settings.PSIIconVisibility".Translate());
         GUILayout.Space(Text.LineHeight / 2);
 
         GUILayout.EndVertical();
@@ -592,10 +610,10 @@ public class ColonistBarKfSettings : Window
 
         GUILayout.Space(Text.LineHeight / 2);
 
-        Settings.PSISettings.ShowTargetPoint = GUILayout.Toggle(
+        Settings.PSISettings.ShowTargetPoint = DrawSettingToggle(
             Settings.PSISettings.ShowTargetPoint,
             "PSI.Settings.Visibility.TargetPoint".Translate());
-        Settings.PSISettings.UseColoredTarget = GUILayout.Toggle(
+        Settings.PSISettings.UseColoredTarget = DrawSettingToggle(
             Settings.PSISettings.UseColoredTarget,
             "PSI.Settings.IconOpacityAndColor.UseColoredTarget".Translate());
 
@@ -615,7 +633,7 @@ public class ColonistBarKfSettings : Window
     {
         GUILayout.BeginVertical(_fondBoxes);
 
-        Settings.BarSettings.UseCustomIconSize = GUILayout.Toggle(
+        Settings.BarSettings.UseCustomIconSize = DrawSettingToggle(
             Settings.BarSettings.UseCustomIconSize,
             $"{"CBKF.Settings.BasicSize".Translate() + Settings.BarSettings.BaseIconSize.ToString("N0") + " px, " + ColonistBar_KF.BarHelperKF.CachedScale.ToStringPercent() + " %, "}{(int)Settings.BarSettings.BaseSpacingHorizontal} x, {(int)Settings.BarSettings.BaseSpacingVertical} y");
 
@@ -641,7 +659,7 @@ public class ColonistBarKfSettings : Window
         GUILayout.EndVertical();
 
         GUILayout.BeginVertical(_fondBoxes);
-        Settings.BarSettings.UseCustomPawnTextureCameraOffsets = GUILayout.Toggle(
+        Settings.BarSettings.UseCustomPawnTextureCameraOffsets = DrawSettingToggle(
             Settings.BarSettings.UseCustomPawnTextureCameraOffsets,
             "CBKF.Settings.PawnTextureCameraOffsets".Translate()
             + Settings.BarSettings.PawnTextureCameraHorizontalOffset.ToString("N2") + " x, "
@@ -672,14 +690,14 @@ public class ColonistBarKfSettings : Window
     private void FillPageCaravanSettings()
     {
         GUILayout.BeginVertical(_fondBoxes);
-        Settings.BarSettings.UseGrouping = GUILayout.Toggle(
+        Settings.BarSettings.UseGrouping = DrawSettingToggle(
             Settings.BarSettings.UseGrouping,
             "CBKF.Settings.UseGrouping".Translate());
 
         GUILayout.EndVertical();
 
         GUILayout.BeginVertical(_fondBoxes);
-        Settings.BarSettings.UseGroupColors = GUILayout.Toggle(
+        Settings.BarSettings.UseGroupColors = DrawSettingToggle(
             Settings.BarSettings.UseGroupColors,
             "CBKF.Settings.UseGroupColors".Translate());
 
@@ -689,7 +707,7 @@ public class ColonistBarKfSettings : Window
     private void FillPageMain()
     {
         GUILayout.BeginVertical(_fondBoxes);
-        Settings.BarSettings.UseCustomMarginTop = GUILayout.Toggle(
+        Settings.BarSettings.UseCustomMarginTop = DrawSettingToggle(
             Settings.BarSettings.UseCustomMarginTop,
             $"{$"{"CBKF.Settings.ColonistBarOffset".Translate()}{(int)Settings.BarSettings.MarginTop} y \n" + "CBKF.Settings.MaxColonistBarWidth".Translate() + ": "}{(float)UI.screenWidth - (int)Settings.BarSettings.MarginHorizontal} px");
 
@@ -712,7 +730,7 @@ public class ColonistBarKfSettings : Window
         GUILayout.EndVertical();
 
         GUILayout.BeginVertical(_fondBoxes);
-        Settings.BarSettings.UseCustomRowCount = GUILayout.Toggle(
+        Settings.BarSettings.UseCustomRowCount = DrawSettingToggle(
             Settings.BarSettings.UseCustomRowCount,
             "PSI.Settings.Arrangement.ColonistsPerColumn".Translate()
             + (Settings.BarSettings.UseCustomRowCount ? Settings.BarSettings.MaxRowsCustom : 3));
@@ -726,43 +744,41 @@ public class ColonistBarKfSettings : Window
 
         GUILayout.BeginVertical(_fondBoxes);
 
-        Settings.BarSettings.UseWeaponIcons = GUILayout.Toggle(
+        Settings.BarSettings.UseWeaponIcons = DrawSettingToggle(
             Settings.BarSettings.UseWeaponIcons,
             "CBKF.Settings.UseWeaponIcons".Translate());
 
-        Settings.BarSettings.UseGender = GUILayout.Toggle(
+        Settings.BarSettings.UseGender = DrawSettingToggle(
             Settings.BarSettings.UseGender,
             "CBKF.Settings.useGender".Translate());
 
-        Settings.BarSettings.useZoomToMouse = GUILayout.Toggle(
+        Settings.BarSettings.useZoomToMouse = DrawSettingToggle(
             Settings.BarSettings.useZoomToMouse,
             "CBKF.Settings.useZoomToMouse".Translate());
-        Settings.BarSettings.useFollowMMC = GUILayout.Toggle(
+        Settings.BarSettings.useFollowMMC = DrawSettingToggle(
             Settings.BarSettings.useFollowMMC,
             "CBKF.Settings.useFollowMMC".Translate());
 
         GUILayout.Label("FollowMe.MiddleClick".Translate());
 
-        Settings.BarSettings.useFollowMessage = GUILayout.Toggle(
+        Settings.BarSettings.useFollowMessage = DrawSettingToggle(
             Settings.BarSettings.useFollowMessage,
             "CBKF.Settings.useFollowMessage".Translate());
         GUILayout.BeginVertical(_fondBoxes);
-        Settings.BarSettings.UseNewMood = GUILayout.Toggle(
+        Settings.BarSettings.UseNewMood = DrawSettingToggle(
             Settings.BarSettings.UseNewMood,
             "CBKF.Settings.UseNewMood".Translate());
 
         if (Settings.BarSettings.UseNewMood)
         {
-            Settings.BarSettings.UseExternalMoodBar = GUILayout.Toggle(
+            Settings.BarSettings.UseExternalMoodBar = DrawSettingToggle(
                 Settings.BarSettings.UseExternalMoodBar,
                 "CBKF.Settings.UseExternalMoodBar".Translate());
 
             if (Settings.BarSettings.UseExternalMoodBar)
             {
-                GUILayout.BeginHorizontal();
-                MoodBarPositionInt = GUILayout.Toolbar(MoodBarPositionInt, _positionStrings);
-                GUILayout.FlexibleSpace();
-                GUILayout.EndHorizontal();
+                MoodBarPositionInt = DrawSelectableToolbar(MoodBarPositionInt, _positionStrings,
+                    _positionStrings.Length);
             }
         }
         else
@@ -1220,13 +1236,11 @@ public class ColonistBarKfSettings : Window
 
         GUILayout.BeginVertical(_fondBoxes);
         Settings.BarSettings.UsePSI =
-            GUILayout.Toggle(Settings.BarSettings.UsePSI, "CBKF.Settings.UsePSIOnBar".Translate());
+            DrawSettingToggle(Settings.BarSettings.UsePSI, "CBKF.Settings.UsePSIOnBar".Translate());
         if (Settings.BarSettings.UsePSI)
         {
-            GUILayout.BeginHorizontal();
-            PSIBarPositionInt = GUILayout.Toolbar(PSIBarPositionInt, _positionStrings);
-            GUILayout.FlexibleSpace();
-            GUILayout.EndHorizontal();
+            PSIBarPositionInt = DrawSelectableToolbar(PSIBarPositionInt, _positionStrings,
+                _positionStrings.Length);
 
             GUILayout.Space(Text.LineHeight / 2);
 
@@ -1240,33 +1254,29 @@ public class ColonistBarKfSettings : Window
 
         GUILayout.BeginVertical(_fondBoxes);
         Settings.PSISettings.UsePSI =
-            GUILayout.Toggle(Settings.PSISettings.UsePSI, "PSI.Settings.UsePSI".Translate());
-        Settings.PSISettings.ShowRelationsOnStrangers = GUILayout.Toggle(
+            DrawSettingToggle(Settings.PSISettings.UsePSI, "PSI.Settings.UsePSI".Translate());
+        Settings.PSISettings.ShowRelationsOnStrangers = DrawSettingToggle(
             Settings.PSISettings.ShowRelationsOnStrangers,
             "PSI.Settings.ShowRelationsOnStrangers".Translate());
-        Settings.PSISettings.UsePSIOnPrisoner = GUILayout.Toggle(
+        Settings.PSISettings.UsePSIOnPrisoner = DrawSettingToggle(
             Settings.PSISettings.UsePSIOnPrisoner,
             "PSI.Settings.UsePSIOnPrisoner".Translate());
-        Settings.PSISettings.UsePSIOnAnimals = GUILayout.Toggle(
+        Settings.PSISettings.UsePSIOnAnimals = DrawSettingToggle(
             Settings.PSISettings.UsePSIOnAnimals,
             "PSI.Settings.UsePSIOnAnimals".Translate());
 
         if (Settings.PSISettings.UsePSI || Settings.PSISettings.UsePSIOnPrisoner)
         {
             GUILayout.Space(Text.LineHeight / 2);
-
-            GUILayout.BeginHorizontal();
-            PSIPositionInt = GUILayout.Toolbar(PSIPositionInt, _positionStrings);
-            GUILayout.FlexibleSpace();
-            GUILayout.EndHorizontal();
-
+            PSIPositionInt = DrawSelectableToolbar(PSIPositionInt, _positionStrings,
+                _positionStrings.Length);
             GUILayout.Space(Text.LineHeight / 2);
 
-            Settings.PSISettings.IconsHorizontal = GUILayout.Toggle(
+            Settings.PSISettings.IconsHorizontal = DrawSettingToggle(
                 Settings.PSISettings.IconsHorizontal,
                 "PSI.Settings.Arrangement.Horizontal".Translate());
 
-            Settings.PSISettings.IconsScreenScale = GUILayout.Toggle(
+            Settings.PSISettings.IconsScreenScale = DrawSettingToggle(
                 Settings.PSISettings.IconsScreenScale,
                 "PSI.Settings.Arrangement.ScreenScale".Translate());
 
@@ -1279,13 +1289,14 @@ public class ColonistBarKfSettings : Window
 
             var num = (int)(Settings.PSISettings.IconSize * 4.5);
 
-            if (num > 8)
+            switch (num)
             {
-                num = 8;
-            }
-            else if (num < 0)
-            {
-                num = 0;
+                case > 8:
+                    num = 8;
+                    break;
+                case < 0:
+                    num = 0;
+                    break;
             }
 
             GUILayout.Space(Text.LineHeight / 2);

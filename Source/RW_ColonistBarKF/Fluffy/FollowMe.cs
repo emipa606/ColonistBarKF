@@ -56,7 +56,7 @@ public class FollowMe : GameComponent
                 throw new NullReferenceException("CameraDriver.desiredDolly field info NULL");
             }
 
-            return (Vector2)CameraDriverDesiredDollyField.GetValue(Find.CameraDriver);
+            return (Vector2)(CameraDriverDesiredDollyField.GetValue(Find.CameraDriver) ?? Vector2.zero);
         }
     }
 
@@ -69,7 +69,7 @@ public class FollowMe : GameComponent
                 throw new NullReferenceException("CameraDriver.rootPos field info NULL");
             }
 
-            return (Vector3)CameraDriverRootPosField.GetValue(Find.CameraDriver);
+            return (Vector3)(CameraDriverRootPosField.GetValue(Find.CameraDriver) ?? Vector2.zero);
         }
     }
 
@@ -78,17 +78,15 @@ public class FollowMe : GameComponent
     {
         get
         {
-            if (FollowedThing == null)
+            switch (FollowedThing)
             {
-                return string.Empty;
+                case null:
+                    return string.Empty;
+                case Pawn pawn:
+                    return pawn.LabelShort;
+                default:
+                    return FollowedThing.LabelCap;
             }
-
-            if (FollowedThing is Pawn pawn)
-            {
-                return pawn.LabelShort;
-            }
-
-            return FollowedThing.LabelCap;
         }
     }
 
@@ -114,17 +112,17 @@ public class FollowMe : GameComponent
     {
         if (!CurrentlyFollowing && thing == null)
         {
-            if (Find.Selector.NumSelected > 1)
+            switch (Find.Selector.NumSelected)
             {
-                Messages.Message("FollowMe.RejectMultiple".Translate(), MessageTypeDefOf.RejectInput);
-            }
-            else if (Find.Selector.NumSelected == 0)
-            {
-                Messages.Message("FollowMe.RejectNoSelection".Translate(), MessageTypeDefOf.RejectInput);
-            }
-            else
-            {
-                Messages.Message("FollowMe.RejectNotAThing".Translate(), MessageTypeDefOf.RejectInput);
+                case > 1:
+                    Messages.Message("FollowMe.RejectMultiple".Translate(), MessageTypeDefOf.RejectInput);
+                    break;
+                case 0:
+                    Messages.Message("FollowMe.RejectNoSelection".Translate(), MessageTypeDefOf.RejectInput);
+                    break;
+                default:
+                    Messages.Message("FollowMe.RejectNotAThing".Translate(), MessageTypeDefOf.RejectInput);
+                    break;
             }
         }
         else if (CurrentlyFollowing && thing == null || thing == FollowedThing)
