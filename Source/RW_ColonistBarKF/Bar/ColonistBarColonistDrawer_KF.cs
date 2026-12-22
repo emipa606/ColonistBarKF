@@ -476,10 +476,23 @@ public class ColonistBarColonistDrawer_KF
     public static void HandleGroupFrameClicks(int group)
     {
         var rect = GroupFrameRect(group);
+        if (Event.current.button != 0 || !Mouse.IsOver(rect))
+        {
+            return;
+        }
 
-        // Using Mouse Down instead of Up to not interfere with HandleClicks
-        if (Event.current.type != EventType.MouseUp || Event.current.button != 0 || !Mouse.IsOver(rect) ||
-            Event.current.clickCount != 1)
+        if (ColonistBar_KF.BarHelperKF.AnyColonistOrCorpseAt(UI.MousePositionOnUIInverted))
+        {
+            return;
+        }
+
+        if (Event.current.type == EventType.MouseUp)
+        {
+            Event.current.Use();
+            return;
+        }
+
+        if (Event.current.type != EventType.MouseDown)
         {
             return;
         }
@@ -488,14 +501,10 @@ public class ColonistBarColonistDrawer_KF
         var entry = ColonistBar_KF.BarHelperKF.Entries.Find(x => x.group == group);
         var map = entry.map;
 
-        if (ColonistBar_KF.BarHelperKF.AnyColonistOrCorpseAt(UI.MousePositionOnUIInverted))
-        {
-            return;
-        }
-
         if ((worldRenderedNow || Find.Selector.dragBox.IsValidAndActive) &&
             (!worldRenderedNow || Find.WorldSelector.dragBox.IsValidAndActive))
         {
+            Event.current.Use();
             return;
         }
 
@@ -522,7 +531,7 @@ public class ColonistBarColonistDrawer_KF
             Current.Game.CurrentMap = map;
         }
 
-        // RMB vanilla - not wanted
+        Event.current.Use();
     }
 
     public void Notify_RecachedEntries()

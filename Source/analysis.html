@@ -8,35 +8,56 @@
 </head>
 <body>
 <h1>Colonist Bar KF (Continued) analysis</h1>
-<h1 id="recommendations">Recommendations</h1>
-<h2 id="optimize-comppsi-method-calls">1. <strong>Optimize <code>CompPSI</code> Method Calls</strong></h2>
+<h3 id="recommendations">Recommendations</h3>
+<h4 id="highest-priority">Highest Priority</h4>
+<ol>
+<li><strong>Title:</strong> Fix transparent background and object selection issue
 <ul>
-<li><strong>Title:</strong> Reduce redundant method calls in <code>CompPSI</code></li>
-<li><strong>Implementation Idea:</strong> Cache the results of <code>CheckJobs</code>, <code>CheckRelationWithColonists</code>, <code>CheckStats</code>, and <code>CheckTraits</code> if they do not change frequently to avoid redundant computations.</li>
+<li><strong>Implementation Idea:</strong> Investigate if the background transparency issue is due to changes in the <code>ColonistBar_KF</code> class or related methods. Ensure that the background is properly rendered and does not interfere with interactions.</li>
+<li><strong>Confidence:</strong> Medium</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/DDwFms8x">Trello Card</a></li>
+</ul>
+</li>
+</ol>
+<h4 id="lower-priority">Lower Priority</h4>
+<ol start="2">
+<li><strong>Title:</strong> Optimize <code>ColonistBar_KF</code> method performance
+<ul>
+<li><strong>Implementation Idea:</strong> Review the <code>RecalcSizes</code>, <code>GetEntryRectAlpha</code>, and <code>Highlight</code> methods to ensure they are efficient. Look for any redundant calculations or unnecessary loops that could be optimized.</li>
 <li><strong>Confidence:</strong> High</li>
 <li><strong>Source:</strong> Semantic summary (no Trello card)</li>
 </ul>
-<h2 id="improve-floatmenulabels-performance">2. <strong>Improve <code>FloatMenuLabels</code> Performance</strong></h2>
+</li>
+</ol>
+<h3 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h3>
+<ol>
+<li><p><strong>Title:</strong> Ensure proper GUI handling in <code>FloatMenuLabels</code></p>
 <ul>
-<li><strong>Title:</strong> Optimize label generation in <code>FloatMenuLabels</code></li>
-<li><strong>Implementation Idea:</strong> Use string interpolation or StringBuilder for constructing labels instead of concatenation to improve performance.</li>
+<li><strong>Implementation Idea:</strong> Verify that the <code>FloatMenuLabels</code> class is correctly handling GUI elements, such as labels and menus. Check for any missing or incorrect event handling that could cause unexpected behavior.</li>
+<li><strong>Confidence:</strong> High</li>
+<li><strong>Source:</strong> Semantic summary (no Trello card)</li>
+</ul>
+</li>
+<li><p><strong>Title:</strong> Review <code>FloatMenuOptionNoClose</code> for potential improvements</p>
+<ul>
+<li><strong>Implementation Idea:</strong> Examine the <code>FloatMenuOptionNoClose</code> class to ensure that the <code>DoGUI</code> method is optimized and does not cause any performance issues. Look for any potential bottlenecks or areas for improvement.</li>
 <li><strong>Confidence:</strong> Medium</li>
 <li><strong>Source:</strong> Semantic summary (no Trello card)</li>
 </ul>
-<h2 id="refactor-floatmenuoptionnoclose-gui-handling">3. <strong>Refactor <code>FloatMenuOptionNoClose</code> GUI Handling</strong></h2>
+</li>
+</ol>
+<h3 id="deferred-work">Deferred Work</h3>
+<ol>
+<li><strong>Title:</strong> Investigate and fix interaction issues with the colonist bar
 <ul>
-<li><strong>Title:</strong> Simplify GUI handling in <code>FloatMenuOptionNoClose</code></li>
-<li><strong>Implementation Idea:</strong> Use a more efficient layout method or caching for GUI elements to reduce rendering overhead.</li>
-<li><strong>Confidence:</strong> Medium</li>
-<li><strong>Source:</strong> Semantic summary (no Trello card)</li>
+<li><strong>Implementation Idea:</strong> This issue requires a deeper investigation into the colonist bar's interaction logic. It may involve changes to multiple classes and methods, making it a larger task.</li>
+<li><strong>Confidence:</strong> Low</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/DDwFms8x">Trello Card</a></li>
 </ul>
-<h2 id="enhance-tools-method-efficiency">4. <strong>Enhance <code>Tools</code> Method Efficiency</strong></h2>
-<ul>
-<li><strong>Title:</strong> Optimize menu creation in <code>Tools</code></li>
-<li><strong>Implementation Idea:</strong> Precompute and cache menu items if they are static or infrequently changed to reduce computation time.</li>
-<li><strong>Confidence:</strong> Medium</li>
-<li><strong>Source:</strong> Semantic summary (no Trello card)</li>
-</ul>
+</li>
+</ol>
+<hr />
+<p>If there are no suitable quick wins, please state so plainly.</p>
 
 </body>
 </html>

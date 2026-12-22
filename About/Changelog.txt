@@ -1,5 +1,9 @@
 # Changelog for ColonistBarKF
 
+1.7.1 - Fixed not being able to click on pawngroups to open its map in 1.7
+Used DeepL to update translations for ChineseTraditional
+
+
 1.7.0 - Mod updated for 1.7 and passed autotests
 
 

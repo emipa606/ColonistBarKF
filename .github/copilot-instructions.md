@@ -1,51 +1,56 @@
-# GitHub Copilot Instructions for Colonist Bar KF (Continued)
+# GitHub Copilot Instructions for RimWorld Mod: Colonist Bar KF (Continued)
 
 ## Mod Overview and Purpose
-Colonist Bar KF (Continued) is an update to the Killfaces mod for RimWorld. The mod provides additional options and functionality for the Colonist Bar, allowing for custom sorting and scaling. It includes features such as 'FollowMe™' functionality via Middle Mouse Button click, and icon stats based on 'Pawn State Icons™' by Dan Sadler. The mod is available in multiple languages, including Chinese, English, French, German, Russian, and Spanish.
+Colonist Bar KF (Continued) is an update to the Killfaces mod for RimWorld. It provides additional customization options for the colonist bar, including the ability to sort by melee and other features. The mod has been developed to enhance user experience by allowing more control over the display of colonists and their information.
 
 ## Key Features and Systems
-- **Custom Sorting and Scaling:** Users can customize the sorting and scaling of colonist icons.
-- **Right Mouse Button Menu:** Access to new options and sorting through Right Mouse Button click on any colonist icon.
-- **FollowMe™ Functionality:** Middle Mouse Button click to follow a colonist.
-- **Icon Stats:** Includes stats based on 'Pawn State Icons™' by Dan Sadler.
-- **Multiple Languages:** Supports Chinese, English, French, German, Russian, and Spanish.
+- **Custom Sorting**: Users can sort colonists by various attributes, including melee.
+- **Custom Scaling**: Allows users to adjust the size of the colonist bar icons.
+- **FollowMe™ Functionality**: Enabling users to follow a selected colonist by clicking the middle mouse button.
+- **Icon Stats**: Based on the Pawn State Icons™ by Dan Sadler, providing detailed information about each colonist.
+- **ZoomToMouse™ Functionality**: Allows users to zoom into the colonist bar by clicking the right mouse button.
 
 ## Coding Patterns and Conventions
-- **C# Files:** The mod is primarily written in C# and includes the following key files:
-  - `FloatMenuLabels.cs`: Contains the `FloatMenuLabels` class.
-  - `Textures.cs`: Contains the `Textures` class.
-  - `CompPSI.cs`: Contains the `CompPSI` class, including various member functions.
-  - `FloatMenuOptionNoClose.cs`: Contains the `FloatMenuOptionNoClose` class.
-  - `Tools.cs`: Contains the `Tools` class, including various member functions.
-  
-- **XML Files:** The mod includes XML configuration files for defining key bindings, located in the `TranslationTemplate` directory.
+- **Namespaces**: Use clear and descriptive namespaces to organize code. For example, `KillfaceTools.FMO` for floating menu-related classes.
+- **Class Names**: Use PascalCase for class names. For example, `FloatMenuLabels`, `FloatMenuNested`.
+- **Method Names**: Use PascalCase for method names. For example, `DoWindowContents`, `FloatMenuNested`, `PostClose`.
+- **Constants and Static Fields**: Use uppercase letters for constants and static fields. For example, `MAX_ICON_SIZE`.
+- **Comments**: Write clear and concise comments to explain complex logic or important sections of code.
 
 ## XML Integration
-The mod uses XML configuration files to define key bindings for the colonist bar options. The key bindings are defined in the `keybinding.xml` file located in the `TranslationTemplate\KeyBindingDef` directory.
+The mod uses XML for configuration and translation. Key XML files and their purposes include:
+
+- **KeyBindingDef/keybinding.xml**: Contains key bindings for the mod's features.
 
 ## Harmony Patching
-The mod uses the Harmony patching framework to integrate with the core RimWorld game mechanics. The Harmony dependency is specified in the mod's metadata, and Harmony patches are used to modify and extend the game's functionality.
+The mod uses Harmony for patching vanilla RimWorld code. Key patched methods and their purposes include:
+
+- **ColonistBar_KF.ColonistBarOnGUI_Prefix**: Patches the method to add custom sorting and scaling features to the colonist bar.
 
 ## Suggestions for Copilot
-1. **Code Snippets for Custom Sorting and Scaling:**
-   - Provide code snippets for custom sorting and scaling logic, focusing on the `CompPSI` class.
-   
-2. **Harmony Patch Examples:**
-   - Provide examples of Harmony patches used in the mod to extend game functionality.
-   
-3. **XML Configuration Templates:**
-   - Provide templates for XML configuration files used for defining key bindings.
-   
-4. **FollowMe™ Functionality:**
-   - Provide code snippets for implementing 'FollowMe™' functionality, focusing on the `CompPSI` class and event handling.
-   
-5. **Localization Support:**
-   - Provide examples of how to add support for additional languages, including XML structure and translation strings.
-   
-6. **Error Reporting and Logging:**
-   - Provide guidance on error reporting and logging, including best practices and tools for debugging.
+- **Custom Sorting Implementation**: Provide examples of how to implement custom sorting algorithms for colonists.
+- **Harmony Patching**: Offer guidance on how to create and apply Harmony patches to modify vanilla RimWorld behavior.
+- **XML Configuration**: Give examples of how to structure and modify XML configuration files for the mod.
 
-By following these guidelines, developers can contribute to the Colonist Bar KF (Continued) mod and enhance its functionality, while ensuring consistency with the existing codebase and conventions.
+## Contributing Guidelines
+If you contribute to the mod, please follow these guidelines:
+
+- **Fork the Repository**: Fork the repository to your own GitHub account.
+- **Create a Branch**: Create a new branch for your changes.
+- **Make Changes**: Implement your changes following the coding patterns and conventions.
+- **Test Your Changes**: Ensure that your changes work as expected and do not break existing functionality.
+- **Submit a Pull Request**: Submit a pull request with a clear description of your changes.
+
+## Support and Reporting Issues
+- **Discord Channel**: Use the Discord channel for error reporting and support.
+- **Log Uploader**: Always provide logs using the Log Uploader when reporting issues.
+- **Mod Sorting**: Use RimSort to sort your mods to avoid conflicts.
+
+## License
+All textures ©Killface. Please do not repost without asking.
+
+
+This `.github/copilot-instructions.md` file provides detailed guidelines and instructions for contributors and users of the Colonist Bar KF (Continued) mod, helping them to understand the mod's features, coding conventions, and how to use GitHub Copilot effectively.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -67,6 +72,8 @@ By following these guidelines, developers can contribute to the Colonist Bar KF 
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
-- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
-- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
 
